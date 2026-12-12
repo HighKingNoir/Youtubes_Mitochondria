@@ -1,0 +1,75 @@
+<div class="modal-header">
+    <h4 class="modal-title">Submit Entry</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss('Cross click')"></button>
+</div>
+<div class="modal-body" >
+    <form action="" method="post" [formGroup]="entry">
+        <div class="type">
+            <div class="description">
+            <div class="header">Type</div> 
+            <div class="type-tooltip">
+                    <i class="fa-regular fa-circle-question" ngbTooltip="Select the type you wish to publish." placement="right"></i> 
+                </div>
+            </div>
+            <div class="type-Selection">
+                <select name="type" id="type"  required formControlName="Type">
+                    <option [value]="''" disabled selected> -- select an option -- </option>
+                    <option [value]="'Sats'" value="Sats">Sats</option>
+                    <option [value]="'Untitled'" value="Untitled">Untitled</option>
+                </select>     
+                @if (entry.get('Type')?.invalid && entry.get('Type')?.touched) {
+                    <div class="error-message">
+                        Select a type to proceed.
+                    </div> 
+                }
+            </div>
+        </div>
+        @if ("Sats" === (entry.get('Type')?.value)) {
+            <div>
+                <div class="videotitle">
+                    <div class="description">
+                        <div class="header">Name</div>
+                    </div>
+                    <div class="videotitle-Selection">
+                        <span>{{ entry.controls.Name.value }}</span>
+                    </div>
+                </div>
+            </div>
+        }
+        @else if ("Untitled" === (entry.get('Type')?.value)) {
+            <div>
+                <div class="videotitle">
+                    <div class="description">
+                        <div class="header">name</div>
+                        <div class="videotitle-tooltip">
+                            <i class="fa-regular fa-circle-question" ngbTooltip="Create a catchy Name that grabs the attention of the user." placement="right"></i> 
+                        </div>
+                        <div class="limit">
+                            <div class="counter" id="counter" >{{ currentTitleLength() }}/20</div>
+                        </div>
+                    </div>
+                    <div class="videotitle-Selection">
+                        <textarea name="name" id="name" (input)="updateTitleCounter()" placeholder="Enter a name" rows="1" maxlength="20" (keydown)="onTitleTextareaKeydown($event)"  formControlName="Name" (input)="resizeTitleTextarea()" required></textarea>
+                        @if (entry.get('Name')?.hasError('required') && entry.get('Name')?.touched) {
+                            <div class="error-message" >
+                                Name must be between 1 and 20 charecters long.
+                            </div>
+                        }
+                        @if (entry.get('Name')?.hasError('pattern') && entry.get('Name')?.touched) {
+                            <div class="error-message" >
+                                Only letters are allowed.
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        } 
+    </form>
+    
+</div>
+<div class="modal-footer">
+    <div class="submit">
+        @if (loading()) {<div class="loading">{{loading()}}</div>}
+        <button type="button" class="btn btn-light" [disabled]="loading()" ngbAutofocus (click)="submitEntry()" >Submit</button>
+    </div>
+</div>

@@ -1,0 +1,198 @@
+ body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;    background: radial-gradient(circle, rgb(65, 64, 64), rgb(20, 20, 20));
+    height: 100vh;
+
+    /* Firefox scrollbar support */
+    scrollbar-width: thin;
+    scrollbar-color: rgb(56, 56, 56) grey;
+    /* thumb color | track color */
+    
+}
+
+.modal-backdrop {
+    z-index: 10000 !important;
+}
+
+/* Force modal container above the backdrop */
+.modal {
+    z-index: 10050 !important;
+}
+
+.no-caret::after {
+    display: none !important;
+}
+
+.grecaptcha-badge {
+    visibility: hidden;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    z-index: 1000;
+}
+
+/* Show menu only when active */
+.dropdown-menu.show {
+    display: block;
+}
+
+
+ngb-datepicker {
+  background-color: #1e1e24 !important;
+  border: 1px solid #3f3f46 !important;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5) !important;
+  padding: 0.5rem !important;
+}
+
+/* 2. Header, Month Name, and Navigation Arrows */
+ngb-datepicker-navigation {
+  background-color: transparent !important;
+}
+
+.ngb-dp-header {
+  background-color: transparent !important;
+  padding-bottom: 0.5rem !important;
+}
+
+.ngb-dp-month-name {
+  color: #f0f0f2 !important; /* Crisp off-white header text */
+  font-weight: 600 !important;
+  font-size: 0.95rem !important;
+}
+
+.ngb-dp-navigation-chevron {
+  border-color: #a1a1aa !important; /* Navigation arrow color */
+}
+
+.ngb-dp-navigation-chevron:hover {
+  border-color: #ffffff !important;
+}
+
+/* 3. Weekday Labels (Mon, Tue, Wed...) */
+.ngb-dp-weekday {
+  color: #000000 !important; /* Visible light-gray header labels */
+  font-weight: 600 !important;
+  font-style: normal !important;
+}
+
+/* 4. Active & Selectable Days (Fixes the dim gray text issue) */
+.ngb-dp-day .btn-light,
+.ngb-dp-day [ngbDatepickerDayView] {
+  color: #ffffff !important;           /* Bright white text for readable dates */
+  background-color: transparent !important;
+  border-radius: 0.375rem !important;
+  border: none !important;
+  font-weight: 500 !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+/* 5. Hover State for Active Days */
+.ngb-dp-day .btn-light:hover,
+.ngb-dp-day .btn-light:focus,
+.ngb-dp-day [ngbDatepickerDayView]:hover {
+  background-color: #3f3f46 !important; /* Dark gray hover background */
+  color: #ffffff !important;           /* Bright white text on hover */
+  cursor: pointer !important;
+}
+
+/* 6. Selected Day State */
+.ngb-dp-day .btn-light.selected,
+.ngb-dp-day .bg-primary {
+  background-color: rgb(152, 130, 0) !important; /* High-contrast active selection blue */
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+/* 7. Muted / Out-of-Month Days */
+.ngb-dp-day.hidden,
+.ngb-dp-day .text-muted {
+  color: #52525b !important; /* Soft dark gray for days outside current month */
+  opacity: 0.5 !important;
+}
+
+/* 8. Disabled Days (Handled by your markDisabled input) */
+.ngb-dp-day .btn-light.disabled,
+.ngb-dp-day .btn-light:disabled {
+  color: #3f3f46 !important;
+  background-color: transparent !important;
+  cursor: not-allowed !important;
+  opacity: 0.4 !important;
+}
+
+/* ================================
+   1. PLACEHOLDERS
+   ================================ */
+
+/* Standard (Modern Browsers) */
+input::placeholder,
+input:focus::placeholder {
+    background-color: rgb(56, 55, 55) !important;
+    color: white !important;
+    opacity: 1;
+    /* Firefox reduces opacity by default */
+}
+
+/* Firefox 19+ */
+input::-moz-placeholder,
+input:focus::-moz-placeholder {
+    background-color: rgb(56, 55, 55) !important;
+    color: white !important;
+    opacity: 1;
+}
+
+/* IE 10-11 / Legacy Edge */
+input:-ms-input-placeholder,
+input:focus:-ms-input-placeholder {
+    background-color: rgb(56, 55, 55) !important;
+    color: white !important;
+}
+
+/* WebKit/Blink (Safari, Chrome, Modern Edge) */
+input::-webkit-input-placeholder,
+input:focus::-webkit-input-placeholder {
+    background-color: rgb(56, 55, 55) !important;
+    color: white !important;
+}
+
+/* ================================
+   2. AUTOFILL
+   ================================ */
+
+/* Standard and WebKit (Firefox 93+ supports these -webkit properties for autofill) */
+input:autofill,
+input:autofill:focus,
+input:-webkit-autofill,
+input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px rgb(56, 55, 55) inset !important;
+    -webkit-text-fill-color: white !important;
+    /* Adding standard equivalents just in case for future-proofing */
+    box-shadow: 0 0 0 1000px rgb(56, 55, 55) inset !important;
+    color: white !important;
+}
+
+/* ================================
+   3. SCROLLBARS (WebKit/Blink)
+   ================================ */
+/* Note: Firefox uses the properties added to the body tag above */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+
+::-webkit-scrollbar-thumb {
+    background-color: rgb(56, 56, 56);
+    border-radius: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: grey;
+}
+
+::-webkit-scrollbar-corner {
+    background-color: rgb(190, 190, 190);
+}

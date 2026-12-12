@@ -1,0 +1,58 @@
+
+<div class="modal-header">
+    <h4 class="modal-title">Contract Function Details</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss('Cross click')"></button>
+</div>
+<div class="modal-body">
+    <div class="contractEnum">{{log.contractEnum}}</div>
+    @if (log.contractTransactionReceipt.contractStatusEnum == 'Error') {
+        <div class="revertReason">Revert Reason: <div style="color: lightcoral;">{{log.contractTransactionReceipt.revertReason}}</div></div>
+    }
+    @for (contractFunctionDetails of log.contractFunctionDetails; let i = $index; track $index) {
+        <div>
+            <div class="function">
+                <div style="padding-right: 7px;">{{i + 1}}</div>
+                <div style="color: gold;">{{contractFunctionDetails.contractFunctionEnum}}</div>
+            </div>
+            @if (contractFunctionDetails.channelId) {
+                <div style="padding-left: 45px; display: flex;" >Channel ID: <div style="padding-left: 5px; color: gold;">{{contractFunctionDetails.channelId}}</div></div>
+            }
+            @if (contractFunctionDetails.contentID) {
+                <div style="padding-left: 45px; display: flex;" >Content ID: <div style="padding-left: 5px; color: gold;">{{contractFunctionDetails.contentID}}</div></div>
+            }
+            @if (contractFunctionDetails.userID) {
+                <div style="padding-left: 45px; display: flex;" >User ID: <div style="padding-left: 5px; color: gold;">{{contractFunctionDetails.userID}}</div></div>
+            }
+            @if (contractFunctionDetails.channelOwnerId) {
+                <div style="padding-left: 45px; display: flex;" >Channel Owner Id: <div style="padding-left: 5px; color: gold;">{{contractFunctionDetails.channelOwnerId}}</div></div>
+            }
+            @if (contractFunctionDetails.newPersonalWallet) {
+                <div style="padding-left: 45px; display: flex;" >New Personal Wallet: <div style="padding-left: 5px; color: gold;">{{contractFunctionDetails.newPersonalWallet}}</div></div>
+            }
+            @if (contractFunctionDetails.newAverageWeeklyViewers) {
+                <div style="padding-left: 45px; display: flex;" >New Average Weekly Viewers: <div style="padding-left: 5px; color: gold;">{{contractFunctionDetails.newAverageWeeklyViewers}}</div></div>
+            }
+            @if (contractFunctionDetails.contentPricePerPerson) {
+                <div style="padding-left: 45px; display: flex;" >Content Price Per Person: <div style="padding-left: 5px; color: gold;">{{contractFunctionDetails.contentPricePerPerson}}</div></div>
+            }
+            @if (contractFunctionDetails.paymentIncrements) {
+                <div style="padding-left: 45px; display: flex;" >Payment Increments: <div style="padding-left: 5px; color: gold;">{{contractFunctionDetails.paymentIncrements}}</div></div>
+            }
+            @if (contractFunctionDetails.manaAmount) {
+                <div style="padding-left: 45px; display: flex;" >New Average Weekly Viewers: <div style="padding-left: 5px; color: gold;">{{contractFunctionDetails.manaAmount | numberFormat}}</div></div>
+            }
+            <div style="padding-bottom: 10px;"></div>
+        </div>
+    }
+</div>
+<div class="modal-footer">
+    @if (log.contractTransactionReceipt.contractStatusEnum == 'Error') {
+        <button  (click)="resolveLog()">Resolve</button>
+    }
+    @if (log.contractEnum === 'ServerBatchCall' && log.contractTransactionReceipt.contractStatusEnum == 'Error' || log.contractEnum === 'ClientMultiCall' && log.contractTransactionReceipt.contractStatusEnum == 'Error') {
+        <button (click)="splitLog()" >Split</button>
+    }
+    @if (log.contractTransactionReceipt.contractStatusEnum == 'Error') {
+        <button (click)="resolveOnChain()">On Chain</button>
+    }
+</div>

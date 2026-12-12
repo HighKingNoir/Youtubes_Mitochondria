@@ -1,0 +1,34 @@
+<body>
+    <div class="sub-Header">
+        <div>Change Channel Name</div>
+    </div>
+    <div class="content">
+        <form [formGroup]="ChannelRequestForm">
+            <div class="channelName">
+                <div class="description">
+                    <div class="header">Channel Name</div>
+                </div>
+                <div class="channelName-Selection">
+                    <input type="text" id="channelName" name="channelName" required formControlName="channelName">
+                </div>
+            </div>
+            @if ( ChannelRequestForm.get('channelName')?.hasError('pattern') || ChannelRequestForm.get('channelName')?.hasError('required') && ChannelRequestForm.get('channelName')?.touched) {
+                <div class="error-message">
+                    Channel name must be between 3 - 20 charecters long and no spaces.
+                </div>
+            }
+            @if (ChannelRequestForm.get('channelName')?.hasError('channelNameTaken')) {
+                <div class="error-message">
+                    Channel name already Taken.
+                </div>
+            }
+            @if (!nextWalletChange()) {
+                <div class="submit">
+                    <button class="createChannel" [disabled]="ChannelRequestForm.invalid || ChannelRequestForm.get('channelName')?.value === this.channel.channelName" (click)="Submit()">Change Name</button>
+                </div>
+            }
+        </form>
+    @if (nextWalletChange()) {<div style="margin-top: 20px;">{{nextWalletChange()}}</div>}
+    </div>
+    
+</body>

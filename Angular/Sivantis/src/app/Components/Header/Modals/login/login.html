@@ -1,0 +1,63 @@
+<div class="modal-body">
+    <div class="container">
+        <div class="loginform">
+            <h2>Login</h2>
+            <form (ngSubmit)="onSubmit()">
+                <div class="input-box">
+                    <span class="icon"><i class="fa-solid fa-user"></i></span>
+                    <input type="text" name="username" id="username" [(ngModel)]="username" required>
+                    <label for="username">Username</label>
+                </div>
+
+                <div class="input-box">
+                    <span class="icon eye" (click)="togglePasswordVisibility()">
+                        @if (showPassword()) {
+                        <i class="fa-solid fa-eye"></i>
+                        } @else {
+                        <i class="fa-solid fa-eye-slash"></i>
+                        }
+                    </span>
+                    <span class="icon"><i class="fa-solid fa-lock"></i></span>
+                    <input [type]="showPassword() ? 'text' : 'password'" name="password" id="password"
+                        [(ngModel)]="password" required>
+                    <label for="password">Password</label>
+                </div>
+
+                @if (showError()) {
+                <div class="error-message">
+                    Incorrect username or password.
+                </div>
+                }
+
+                <div class="forgotPassword" (click)="forgotPassword()">
+                    <a routerLink="/ForgotPassword">Forgot Password?</a>
+                </div>
+
+                <div class="login">
+                    <button type="submit" [disabled]="loading() || !isFormValid()" class="btn">
+                        Login
+                    </button>
+                </div>
+
+                <div class="createAccount">
+                    <p>Don't have an Account?
+                        <a (click)="createAccount()">Create Account</a>
+                    </p>
+                </div>
+            </form>
+        </div>
+
+        <button class="google-button" (click)="GoogleSignIn()">
+            <span class="google-icon"><img [src]="GoogleLogo" alt="Google Logo"></span>
+            <span class="google-text">Sign in with Google</span>
+        </button>
+    </div>
+
+    <div class="reCAPTCHA">
+        <div>
+            This site is protected by reCAPTCHA and the Google
+            <a href="https://policies.google.com/privacy">Privacy Policy</a> and
+            <a href="https://policies.google.com/terms">Terms of Service</a> apply.
+        </div>
+    </div>
+</div>

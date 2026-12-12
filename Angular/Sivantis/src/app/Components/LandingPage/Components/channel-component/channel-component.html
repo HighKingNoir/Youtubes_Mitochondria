@@ -1,0 +1,33 @@
+<body>
+    <div class="sub-Header">
+        @if(feedTypeSignal() === 'Channels/Subscriptions'){
+            <button class="mainButton active" routerLink="/Channels" >Subscriptions</button>
+        } @else {
+            <button class="mainButton" (click)="navigateToSubscriptions()">Subscriptions</button>
+        }
+        
+    </div>
+    <div class="channels">
+        @for (channel of channels(); track channel.channelId) {
+        <div class="channel-card" routerLink="/Channel/{{channel.channelName}}">
+            <div class="logo">
+                <img [src]="channel.channelLogo" [alt]="channel.channelName" />
+            </div>
+            <div class="card-Details">
+                <div class="layer-1">
+                    <div class="channel">{{channel.channelName}}</div>
+                </div>
+                <div class="layer-2">
+                    <div class="uv">Upcoming Purchases:</div>
+                    <div class="channelPurchases" [ngClass]="getHypeClass((channelPurchases()[channel.channelId] || 0 ))">{{ channelPurchases()[channel.channelId] || 0 }}</div>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+    
+    @if (hasMore()) {
+        <div #scrollSentinel class="scroll-sentinel"></div>
+    }
+        
+</body>

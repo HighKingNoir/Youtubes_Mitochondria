@@ -1,0 +1,85 @@
+<div class="sidebar">
+    <div class="route-Section">
+        <button class="nav-Button" routerLink="" [class.active]="isActiveHomeRoute()"><i class="fa-solid fa-house"></i>Home</button>
+        <button class="nav-Button" routerLink="/Channels" [class.active]="isActiveChannelRoute()"><i class="fa-solid fa-tv"></i>Channels</button>
+        <button class="nav-Button" (click)="navigateToSettings($event)" [class.active]="isActiveSettingsRoute()"><i class="fa-solid fa-gear"></i>Settings</button>
+        <button class="nav-Button" routerLink="/RankUp"
+            [class.active]="isActiveRankUpPassRoute()">
+                @if (transferService.isAddPayLaterAlertVisible()) {
+                <div class="payLaterAlert">
+                    <div class="text">Added</div>
+                    <div class="add"></div>
+                </div>
+                }
+                @if (transferService.isRemovePayLaterAlertVisible()) {
+                <div class="payLaterAlert">
+                    <div class="text">Removed</div>
+                    <div class="remove"></div>
+                </div>
+                }
+            <i class="fa-solid fa-angles-up"></i>Rank Up</button>
+        <button class="nav-Button" (click)="getMoreMana()">Get More Mana</button>
+    </div>
+    <div class="your-Channel-Section">
+        <div class="header">Your Channel</div>
+        @if (isLoggedIn() && userChannels().length != 0) {
+        <div>
+            @for (userChannel of userChannels(); track userChannel.channelId) {
+            <div class="userChannel" style="justify-content: center;" routerLink="/Channel/{{userChannel.channelName}}">
+                @if (userChannel.channelLogo) {<img class="channelLogo" src="{{userChannel.channelLogo}}" alt="">}
+                <div class="channelName">{{userChannel.channelName}} </div>
+            </div>
+            }
+        </div>
+        }
+        @if (userChannels().length != maxNumberOfChannels) {
+        <a (click)="createChannel($event)">
+            <i class="fa-solid fa-plus"></i>
+            <span>Create Channel</span>
+        </a>
+        }
+    </div>
+    <div class="channel-Section" [class.expanded]="showAll()" #scrollContainer>
+        <div class="header">Subscriptions</div>
+        @if (!showAll()) {
+            @for (channel of subscriptionItems().slice(0, 7); track channel.channelName) {
+            <div class="userChannel" [routerLink]="'/Channel/' + channel.channelName">
+                <img class="channelLogo" [src]="channel.channelLogo" alt="">
+                <div class="channelName">{{ channel.channelName }}</div>
+            </div>
+        }
+        @if (subscriptionItems().length > 8) {
+            <div class="userChannel show-more-button" (click)="toggleShowAll()">
+                <div class="channelName" >Show more ▼</div>
+            </div>
+        }
+        @else if (subscriptionItems().length === 8) {
+            <div class="userChannel" [routerLink]="'/Channel/' + subscriptionItems()[7].channelName">
+                <img class="channelLogo" [src]="subscriptionItems()[7].channelLogo" alt="">
+                <div class="channelName">{{ subscriptionItems()[7].channelName }}</div>
+            </div>
+            }
+        }
+        @else {
+            @for (channel of subscriptionItems(); track channel.channelName) {
+            <div class="userChannel" [routerLink]="'/Channel/' + channel.channelName">
+                <img class="channelLogo" [src]="channel.channelLogo" alt="">
+                <div class="channelName">{{ channel.channelName }}</div>
+            </div>
+            }
+            <div class="userChannel show-more-button" (click)="toggleShowAll()">
+                <div class="channelName">Show less ▲</div>
+            </div>
+            <div #scrollSentinel></div>
+            
+        }
+    </div>
+    <div class="footer-Section">
+        <div class="footerText">
+            <a class="link" routerLink="/info/TOS" target="_blank">Terms of Service</a>
+            <a class="link" routerLink="/info/Privacy" target="_blank">Privacy Policy</a>
+            <a class="link" (click)="openLimitedUsePolicy()">Limited Use Policy</a>
+            <a style="cursor: default;">&copy;<a></a>{{year}} Noirelic LLC</a>
+        </div>
+    </div>
+</div>

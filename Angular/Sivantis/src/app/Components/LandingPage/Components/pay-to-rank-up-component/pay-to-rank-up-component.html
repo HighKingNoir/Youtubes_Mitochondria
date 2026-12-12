@@ -1,0 +1,59 @@
+<body>
+    @if (loading()) {
+        <div class="loading-screen">
+            <div class="loader"></div>
+            <p>Loading...</p>
+        </div>
+    }
+    <div class="sub-Header">
+        <h2>Rank Up</h2>
+    </div>
+    <div class="channelInfo-Container">
+        <div class="passContainer">
+            <div class="title">Archon Pass</div>
+            <div class="rank">
+                <div class="rank-Number" style="margin-right: 20px;">I</div>
+                <div style="display: flex; margin-top: 10px;">
+                    <div class="arrow-right"></div>
+                    <div class="arrow-right"></div>
+                    <div class="arrow-right"></div>
+                </div>
+                <div class="rank-Number" style="margin-left: 20px;">X</div>
+            </div>
+            <div class="description">Spend <a>$250,000</a> worth of mana and recieve <a>100,000 Hype</a></div>
+            @if (User().broughtArchonPass) {
+                <div class="alreadyBrought">Already Brought</div>
+            }
+            @else if (connectedWallet()) {
+                <button class="mainButton" (click)="archonPass()">Buy Archon Pass</button>
+            }
+            @else {
+                <button class="mainButton" (click)="connectWallet()">Connect Wallet</button>
+            }
+        </div>
+        <div class="passContainer" style="margin-top: 50px;">
+            <div class="title">Master Pass</div>
+            <div class="rank">
+                <div class="rank-Number" style="margin-right: 20px;">I</div>
+                <div style="display: flex; margin-top: 10px;">
+                    <div class="arrow-right"></div>
+                    <div class="arrow-right"></div>
+                    <div class="arrow-right"></div>
+                </div>
+                <div class="rank-Number" style="margin-left: 20px;">V</div>
+            </div>
+            <div class="description">Spend <a>$75,000</a> worth of mana and recieve <a>25,000 Hype</a></div>
+            @if (User().broughtMasterPass) {
+                <div class="alreadyBrought">Already Brought</div>
+            }
+            @else if (connectedWallet()) {
+                <button class="mainButton" (click)="masterPass()">Buy Master Pass</button>
+            }
+            @else {
+                <button class="mainButton" (click)="connectWallet()">Connect Wallet</button>
+            }
+        </div>
+    </div>
+    
+</body>
+    

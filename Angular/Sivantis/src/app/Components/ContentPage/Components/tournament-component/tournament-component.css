@@ -1,0 +1,174 @@
+.sub-Header {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    top: 70px;
+    height: 50px;
+    width: calc(100% - 200px);
+    left: 200px;
+    color: white;
+}
+
+.sub-Header h2 {
+    grid-column: 2;
+    justify-self: center;
+    margin: 0;
+}
+
+.sub-Header .mainButton {
+    grid-column: 3;
+    justify-self: end;
+    margin-right: 20px;
+}
+
+.scroll-sentinel {
+    height: 1px;
+    width: 100%;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.channels {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 15px;
+    left: 200px;
+    width: calc(100% - 220px);
+    top: 80px;
+}
+
+@media screen and (max-width: 2200px) {
+    .channels {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+@media screen and (max-width: 1750px) {
+    .channels {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media screen and (max-width: 1250px) {
+    .channels {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media screen and (max-width: 800px) {
+    .channels {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 565px) {
+    .channels {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
+
+.channel-card {
+    height: 250px;
+    display: grid;
+    background-color: transparent;
+}
+
+.card-Details {
+    width: 100%;
+    height: 75px;
+    background-color: #464545;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    .layer-1 {
+        background-color: #0f0f0f;
+        color: white;
+        border-radius: 4px;
+        height: 40px;
+        /* Switch from flex to grid */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+    }
+    
+         
+}
+
+.logo {
+    height: 175px;
+    width: 100%;
+    border-radius: 4px;
+    margin-bottom: 2px;
+    background-color: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    img {
+        height: 75%;
+        width: 75%;
+        border-radius: 100%;
+        cursor: pointer;
+        border: 2px solid rgb(57, 55, 55);
+    }
+}
+
+.likes{
+    color: white;
+}
+
+.layer-2{
+    display: flex;
+    height: 35px;
+    align-items: center;
+    justify-content: center;
+    font-family: "Georgia", serif;
+}
+
+
+
+.status-msg{
+    color: white;
+    font-size: 1.2rem;
+}
+
+.mainButton {
+    align-items: center;
+    appearance: none;
+    background-color: #3f3f3f;
+    border-radius: 4px;
+    border-width: 0;
+    box-shadow: rgba(28, 28, 28, 0.4) 0 2px 4px,rgba(45, 35, 66, 0.3) 0 7px 13px -3px,#3b3b3b 0 -3px 0 inset;
+    box-sizing: border-box;
+    color: white;
+    cursor: pointer;
+    display: inline-flex;
+    font-family: "Open Sans", sans-serif;
+    height: 36px;
+    justify-content: center;
+    line-height: 1;
+    list-style: none;
+    overflow: hidden;
+    padding-left: 16px;
+    padding-right: 16px;
+    position: relative;
+    text-align: left;
+    text-decoration: none;
+    transition: box-shadow .15s,transform .15s;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    white-space: nowrap;
+    will-change: box-shadow,transform;
+    font-size: 18px;
+  }
+  
+  
+  .mainButton:hover {
+    box-shadow: rgba(126, 126, 126, 0.4) 0 4px 8px, rgba(45, 35, 66, 0.3) 0 7px 13px -3px, #6f6f6f 0 -3px 0 inset;
+    transform: translateY(-2px);
+  }

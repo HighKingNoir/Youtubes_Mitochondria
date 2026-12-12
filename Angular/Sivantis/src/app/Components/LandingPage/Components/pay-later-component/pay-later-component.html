@@ -1,0 +1,126 @@
+<body>
+        @if(isPurchase()){
+            <div class="sub-Header">
+                <div>
+                    <button class="mainButton active" style="margin-right: 20px;">Purchases</button>
+                    <button class="mainButton" (click)="this.isPurchase.set(false)">Auctions</button>
+                </div>
+                <div>
+                    <button class="mainButton" [disabled]="isLoading()" (click)="batchBuy()">Buy All<i class="fa-solid fa-cart-plus" style="margin-left: 10px;"></i></button>
+                </div>
+            </div>
+            <div class="videos">
+                @for (video of cart(); track $index) {
+                    @if (!isAuction(video.contentType)) {
+                        <div class="card">
+                            <div class="thumbnail">
+                                <img routerLink="/Buy/{{video.contentId}}" src="{{video.thumbnail}}" alt="">
+                            </div>
+                            <div routerLink="/Buy/{{video.contentId}}" class="card-Details">
+                                <div class="layer-1">
+                                    <div class="group-1">
+                                        <div class="logo"><img src="{{video.youtubeProfilePicture}}" alt=""></div>
+                                        <div class="channel">{{video.youtubeUsername}}</div>
+                                    </div>
+                                    <div class="group-2" (click)="$event.stopPropagation()">
+                                        <div ngbDropdown container="body">
+                                            <i class="fa-solid fa-ellipsis-vertical no-caret" id="dropdownBasic1" ngbDropdownToggle></i>   
+                                                <!-- The dropdown menu -->
+                                            <div ngbDropdownMenu aria-labelledby="actionDropdown">
+                                                <button ngbDropdownItem class="dropdownItem" (click)="watchTrailer(video.youtubeTrailerVideoID)"><i class="fa-solid fa-play"></i>Watch
+                                                    Trailer</button>
+
+                                                <button ngbDropdownItem class="dropdownItem" (click)="removePayLater(video.contentId)"><i
+                                                        class="fa-solid fa-cart-shopping"></i>Remove from Cart</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="layer-2">
+                                    <div class="contentType">{{video.contentType}}</div>
+                                    <div class="dot"></div>
+                                    <div class="title">{{video.contentName}}</div>
+                                </div>
+                                <div class="layer-3">
+                                    <div class="releaseDate">{{video.releaseDate | formateDate}}</div>
+                                </div>
+                                <div class="layer-4">
+                                @if (userChannel()?.[0]; as firstChannel) {
+                                        <div class="text">Cost: </div>
+                                        <div class="cost">${{ getCost(video.contentType) | numberFormat }}</div>
+                                    } @else {
+                                        <div class="text">Channel Needed</div>
+                                    }
+                                </div>
+                                <div class="layer-5">
+                                    <div class="text">Hype: </div>
+                                    <div class="hype" [ngClass]="getHypeClass(video.hype)">
+                                        {{ video.hype | numberFormat }}
+                                    </div>                
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }            
+            </div>
+            
+        } @else {
+            <div class="sub-Header">
+                <div>
+                    <button class="mainButton" (click)="this.isPurchase.set(true)" style="margin-right: 20px;">Purchases</button>
+                    <button class="mainButton active" >Auctions</button>
+                </div>
+            </div>
+            <div class="videos">
+                @for (video of cart(); track $index) {
+                    @if (isAuction(video.contentType)) {
+                        <div class="card">
+                            <div class="thumbnail">
+                                <img routerLink="/Auction/{{video.contentId}}" src="{{video.thumbnail}}" alt="">
+                            </div>
+                            <div routerLink="/Auction/{{video.contentId}}" class="card-Details">
+                                <div class="layer-1">
+                                    <div class="group-1">
+                                        <div class="logo"><img src="{{video.youtubeProfilePicture}}" alt=""></div>
+                                        <div class="channel">{{video.youtubeUsername}}</div>
+                                    </div>
+                                    <div class="group-2" (click)="$event.stopPropagation()">
+                                        <div ngbDropdown container="body">
+                                            <i class="fa-solid fa-ellipsis-vertical no-caret" id="dropdownBasic1" ngbDropdownToggle></i>   
+                                                <!-- The dropdown menu -->
+                                            <div ngbDropdownMenu aria-labelledby="actionDropdown">
+                                                <button ngbDropdownItem class="dropdownItem" (click)="watchTrailer(video.youtubeTrailerVideoID)"><i class="fa-solid fa-play"></i>Watch
+                                                    Trailer</button>
+
+                                                <button ngbDropdownItem class="dropdownItem" (click)="removePayLater(video.contentId)"><i
+                                                        class="fa-solid fa-cart-shopping"></i>Remove from Cart</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="layer-2">
+                                    <div class="contentType">{{video.contentType}}</div>
+                                    <div class="dot"></div>
+                                    <div class="title">{{video.contentName}}</div>
+                                </div>
+                                <div class="layer-3">
+                                    <div class="releaseDate">{{video.releaseDate | formateDate}}</div>
+                                </div>
+                                <div class="layer-4">
+                                    <div class="text">Cost: </div>
+                                    <div class="cost">${{video.startingCost | numberFormat}}</div>
+                                </div>
+                                <div class="layer-5">
+                                    <div class="text">Hype: </div>
+                                    <div class="hype" [ngClass]="getHypeClass(video.hype)">
+                                        {{ video.hype | numberFormat }}
+                                    </div>                
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+            
+        }
+</body>

@@ -1,0 +1,11 @@
+<div class="sidebar">
+    <div class="navigation">
+        <button class="nav-Button" routerLink="/AuthorizedUser/AdminDashboard"><i class="fa-solid fa-chart-column"></i>Admin Dashboard</button>
+        <button class="nav-Button active" [routerLink]="['/AuthorizedUser/Logs']" 
+                    [state]="{ isAllLogs: true }"><i class="fa-solid fa-book"></i>Contract Logs</button>
+        <button class="nav-Button" routerLink="/AuthorizedUser/Channels/Updates"><i class="fa-solid fa-tv"></i>Channels</button>
+        <button class="nav-Button" routerLink="/AuthorizedUser/Reports"><i class="fa-solid fa-flag"></i>Reports</button>
+        <button class="nav-Button" routerLink="/AuthorizedUser/Tournament"><i class="fa-solid fa-ranking-star"></i>Tournament</button>
+    </div>
+</div>
+

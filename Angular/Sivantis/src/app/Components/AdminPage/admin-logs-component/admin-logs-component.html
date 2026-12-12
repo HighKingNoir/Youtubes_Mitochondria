@@ -1,0 +1,74 @@
+<body>
+        <div class="sub-Header">
+        @if (isAllLogs()) {<div class="sub-Header-Title">All Logs</div>}
+        @else {<div class="sub-Header-Title">Failed Logs</div>}
+            <div class="log-Categories">
+                <button 
+                    class="mainButton" 
+                    [class.active]="isAllLogs()" 
+                    [disabled]="isAllLogs()"
+                    (click)="selectLogType(true)">
+                    All
+                </button>
+                
+                <button 
+                    class="mainButton" 
+                    [class.active]="!isAllLogs()" 
+                    [disabled]="!isAllLogs()"
+                    (click)="selectLogType(false)">
+                    Failed
+                </button>
+                </div>
+        </div>
+        <div class="logs">
+            @for (log of logs(); track log.logId) {
+                <div class="latest-Logs-Info" [ngClass]="getStatusClass(log.contractTransactionReceipt.contractStatusEnum)" (click)="openContractFunctionDetails(log)">
+                    @if (log.contractEnum === 'ServerBatchCall' || log.contractEnum === 'ClientMultiCall') {
+                        <div>
+                            <div class="layer-One">
+                                <div class="contractStatusEnum">{{log.contractTransactionReceipt.contractStatusEnum}} </div>
+                                <div class="contractEnum">{{log.contractEnum}}</div>
+                                <div>Log ID: {{log.logId}}</div>
+                            </div>
+                            <div class="layer-Two">
+                                @if (log.contractEnum === 'ServerBatchCall') {<div class="contractFunctionEnum">{{log.batchContractFunctionEnum}}</div>}
+                                @if (log.totalManaAmount && log.contractTransactionReceipt.contractStatusEnum === 'Completed') {<div class="totalManaAmount">Total Mana Transfered: {{log.totalManaAmount | numberFormat}}</div>}
+                                @if (log.manaToCompany && log.contractTransactionReceipt.contractStatusEnum === 'Completed') {<div class="manaToCompany">Mana to Company: {{log.manaToCompany | numberFormat}}</div>}
+                                @if (log.contractTransactionReceipt.gasUsed) {<div class="gas">Gas Used: {{log.contractTransactionReceipt.gasUsed| numberFormat}}</div>}
+                            </div>
+                            <div class="layer-Three">
+                                <button class="mainButton" (click)="openContractFunctionDetails(log)">View Details</button>
+                                <div class="creationDate">{{formatEstDateTime(log.creationDate)}}</div>
+                            </div>
+                        </div>
+                    }
+                    @else {
+                        @for (contractFunctionDetails of log.contractFunctionDetails; track $index) {
+                            <div>
+                                <div class="layer-One">
+                                    <div class="contractStatusEnum">{{log.contractTransactionReceipt.contractStatusEnum}} </div>
+                                    <div class="contractEnum">{{log.contractEnum}}</div>
+                                    <div>Log ID: {{log.logId}}</div>
+                                </div>
+                                <div class="layer-Two">
+                                    <div class="contractFunctionEnum">{{contractFunctionDetails.contractFunctionEnum}}</div>
+                                    @if (log.totalManaAmount && log.contractTransactionReceipt.contractStatusEnum === 'Completed') {<div class="totalManaAmount">Total Mana Transfered: {{log.totalManaAmount | numberFormat}}</div>}
+                                    @if (log.manaToCompany && log.contractTransactionReceipt.contractStatusEnum === 'Completed') {<div class="manaToCompany">Mana to Company: {{log.manaToCompany | numberFormat}}</div>}
+                                    @if (log.contractTransactionReceipt.gasUsed) {<div class="gas">Gas Used: {{log.contractTransactionReceipt.gasUsed| numberFormat}}</div>}
+                                </div>
+                                <div class="layer-Three">
+                                    @if (contractFunctionDetails.contentID) {<div class="contentID">Content ID: {{contractFunctionDetails.contentID}}</div>}
+                                    @if (contractFunctionDetails.userID) {<div class="userID">User ID: {{contractFunctionDetails.userID}}</div>}
+                                    @if (contractFunctionDetails.channelId) {<div class="channelName">Channel Id: {{contractFunctionDetails.channelId}}</div>}
+                                </div>
+                                <div class="layer-Four">
+                                    @if (log.contractTransactionReceipt.contractStatusEnum === 'Completed') {<div class="transactionHash">Hash: {{log.contractTransactionReceipt.transactionHash}}</div>}     
+                                    <div class="creationDate">{{formatEstDateTime(log.creationDate)}}</div>
+                                </div>  
+                            </div>
+                        }
+                    }
+                </div>
+            }
+        </div>
+</body>

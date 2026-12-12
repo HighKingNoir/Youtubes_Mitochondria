@@ -1,0 +1,471 @@
+<body>
+    <div class="sidebar" (scroll)="onScroll($event)">
+        @for (message of allMessages(); track message.messageId) {
+            <div class="messages" (click)="selectMessage(message)">
+                <div class="info">
+                    @if (!message.hasRead) {<div class="unread"></div>}
+                    @if(message.messageEnum === 'ChannelPendingPayment' || message.messageEnum === 'ChannelPendingRefund') {
+                        <div>{{addSpaceBeforeUppercase(stripChannelPrefix(message.messageEnum))}}</div>
+                    }
+                    @else {
+                        <div>{{addSpaceBeforeUppercase(message.messageEnum)}}</div>
+                    }
+                </div>
+                <div>{{message.creationDate | timestampConverter}}</div>
+            </div>
+        }
+    </div>
+    <div class="content">
+        <div>
+            @switch (selectedEnum()) {
+                @case (MessageEnum.NewUser) {
+                    <div>
+                        <div class="header">Welcome <div class="username">{{this.User().username}}</div></div>
+                        <div class="info">
+                            <div class="instructions" >
+                                Welcome to Sivantis! 
+                                Step into a world where your creative videos captivate the globe. 
+                                Here, your hard work, determination, and dedication will propel you to new heights. 
+                                Break through your limits, shape an incredible future, and make history with your unique creations. 
+                                Let's embark on this thrilling journey together!
+                            </div>
+                            <div class="instructions" style="text-align: start;">
+                                You can begin your journey by heading over to the <a routerLink="/Content" target="_blank">Contents page</a> to post your first video.
+                            </div>
+                            <div class="instructions" style="text-align: start;">
+                                Need to change any of your settings? 
+                                Head over to the <a routerLink="/Settings" target="_blank">Settings page</a> and while you're there, set up <a routerLink="/Settings" target="_blank">Two Factor Authentication</a>.
+                            </div>
+                        </div>
+                    </div>
+                }
+                @case (MessageEnum.Payment) {
+                    <div>
+                        <div class="header">Payment</div>
+                        <div class="info">
+                            <div class="video">
+                                <div class="videoContainer">
+                                    <img [src]="contentMap[messageContent().contentId!].thumbnail" alt="">
+                                    <div class="contentName">{{contentMap[messageContent().contentId!].contentName}}</div>
+                                </div>
+                            </div>
+                            <div class="instructions">
+                                You have successfully placed a bid for the video above.
+                                You can view the payment with this transaction hash:
+                            </div>
+                            <div class="instructions">
+                                <a class="transactionHash" href="https://polygonscan.com/tx/{{messageContent().transactionHash}}" target="_blank">Transaction Hash</a>
+                            </div>
+                            <div class="instructions">
+                                You've spent {{manaAmount() | numberFormat}} Mana (${{dollarAmount() | numberFormat}})
+                            </div>
+                        </div>
+                    </div>
+                }
+                @case (MessageEnum.Refund) {
+                    <div>
+                        <div class="header">Refund</div>
+                        <div class="info">
+                            <div class="video">
+                                <div class="videoContainer">
+                                    <img [src]="contentMap[messageContent().contentId!].thumbnail" alt="">
+                                    <div class="contentName">{{contentMap[messageContent().contentId!].contentName}}</div>
+                                </div>
+                            </div>
+                            @if (messageContent().transactionHash) {
+                                <div class="instructions" >
+                                    Your bid for the video above has successfully been refunded.
+                                    If you did not initiate this refund, it's likely due to this bid losing the auction.
+                                    You can view the refund with this transaction hash:
+                                </div>
+                                <div class="instructions">
+                                    <a class="transactionHash" href="https://polygonscan.com/tx/{{messageContent().transactionHash}}" target="_blank">Transaction Hash</a>
+                                </div>
+                            }
+                            <div class="instructions">
+                                You've been refunded {{manaAmount() | numberFormat}} Mana 
+                            </div>
+                        </div>
+                    </div>
+                }
+                @case (MessageEnum.RankUp) {
+                    <div class="header">Rank Up</div>
+                    <div class="rank">
+                        <div class="rank-Number">{{romanNumerals[getRank(messageContent().extraInfo[0])]}}</div>
+                    </div>    
+                    <div class="info">
+                        <div class="instructions">
+                            You have ranked up to <a class="rank-Title">{{Titles[getRank(messageContent().extraInfo[0])]}}</a>. Click <a class="rewards" (click)="openRankModal()">Here</a> to see what your rewards are for achieving this rank.
+                        </div>
+                    </div>
+                }
+                @case (MessageEnum.YoutubeEmails) {
+                    <div>
+                        <div class="header">Youtube Emails</div>
+                        <div class="info">
+                            <div class="video">
+                                <div class="videoContainer">
+                                    <img [src]="contentMap[messageContent().contentId!].thumbnail" alt="">
+                                    <div class="contentName">{{contentMap[messageContent().contentId!].contentName}}</div>
+                                </div>
+                            </div>
+                            <a class="link" href="https://www.youtube.com/watch?v={{contentMap[messageContent().contentId!].youtubeMainVideoID}}" target="_blank">Link To Your Video</a>
+                            @if (messageContent().extraInfo.length > 0) {
+                                <div>
+                                    <div class="instructions">
+                                        Congrats. You're one step closer to getting your mana.
+                                        All that's left is sharing your video with your buyers.
+                                        In order to do this, click the link to your video.
+                                        Then click the 'Edit video' button. 
+                                        Finally, locate and click the 'Visibility' dropdown and hit 'Share Privately'.
+                                    </div>
+                                    <div class="instructions" style="margin-bottom: 20px;">
+                                        Great. Below are your buyer's emails. 
+                                        Click a checkbox to copy the email and paste it inside the 'Invitees' box.
+                                    </div>
+                                    @if (clipboardError()) {
+                                        <div class="error-message">
+                                            There was an error copying to your clipboard.
+                                            If this persists, continue to click the checkboxes and manually copy each email.
+                                        </div>
+                                    }
+                                    @for (emails of messageContent().extraInfo; track $index; let i = $index) {
+                                        <div class="emails">
+                                            <div>
+                                                <input type="checkbox" #myCheckbox (click)="copyLabel(myCheckbox, i)">
+                                                <label class="email">{{messageContent().extraInfo[i]}}</label>
+                                            </div>
+                                        </div>
+                                    }
+                                    
+                                    @if (sentVideoEmails() && sendVideoError()) {
+                                        <div class="error-message">
+                                            Stand By. There was an issue finalizing everything on our end.
+                                        </div>
+                                    }
+                                    @if (processingVideoEmails()) {
+                                        <div class="" style="font-size: 17px;margin-bottom: 10px;">
+                                            Stand By. Processing...
+                                        </div>
+                                    }
+                                    @if (sentVideoEmails() && !sendVideoError) {
+                                        <div class="complete-message" >
+                                            All set. Great Job.
+                                        </div>
+                                    }
+                                    
+                                </div>
+                            }
+                            @else {
+                                <div class="instructions">
+                                    Unfortunately, there were no buyers for the above video. 
+                                    The video has been set to Inactive and you can reactivate this video and try again.
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+                @case (MessageEnum.UpdatedPayment) {
+                    <div>
+                        <div class="header">Updated Payment</div>
+                        <div class="info">
+                            <div class="video">
+                                <div class="videoContainer">
+                                    <img [src]="contentMap[messageContent().contentId!].thumbnail" alt="">
+                                    <div class="contentName">{{contentMap[messageContent().contentId!].contentName}}</div>
+                                </div>
+                            </div>
+                            <div class="instructions">
+                                You have successfully raised your bid for the video above.
+                                You can view the payment with this transaction hash:
+                            </div>
+                            <div class="instructions">
+                                <a class="transactionHash" href="https://polygonscan.com/tx/{{messageContent().transactionHash}}" target="_blank">Transaction Hash</a>
+                            </div>
+                            <div class="instructions">
+                                A total of {{totalManaAmount() | numberFormat}} Mana (${{dollarAmount() | numberFormat}})
+                            </div>
+                        </div>
+                    </div>
+                }
+                @case (MessageEnum.FailedVideo) {
+                    <div>
+                        <div class="header">Failed Video</div>
+                        <div class="info">
+                            <div class="video">
+                                <div class="videoContainer">
+                                    <img [src]="contentMap[messageContent().contentId!].thumbnail" alt="">
+                                    <div class="contentName">{{contentMap[messageContent().contentId!].contentName}}</div>
+                                </div>
+                            </div>
+                            <div class="instructions">
+                                Unfortunate. You had the video above scheduled for <a class="date">{{contentMap[messageContent().contentId!].releaseDate}}</a> and fell short.
+                                All your buyers will have their mana returned.
+                                The video above will now be inactive and all your content will be labeled as <a class="scum">SCUM</a> until you finish a video successfully on Sivantis with at least one buyer.
+                            </div>
+                            <div class="instructions">
+                                Don't let this discourage you.
+                                You can always reactivate this content and try again.
+                                Try not to let this happen again.
+                            </div>
+                        </div>
+                    </div>
+                }
+                @case (MessageEnum.SuccessfulVideo) {
+                    <div class="header">Successful Video</div>
+                    <div class="info">
+                        <div class="video">
+                            <div class="videoContainer">
+                                <img [src]="contentMap[messageContent().contentId!].thumbnail" alt="">
+                                <div class="contentName">{{contentMap[messageContent().contentId!].contentName}}</div>
+                            </div>
+                        </div>
+                        <div class="instructions">
+                            <a class="complement">Excellent work.</a> You have successfully finished this video.
+                            All the hype this video generated will now go towards your rank progress.
+                        </div>
+                    </div>
+                }
+                @case (MessageEnum.WarningMessage){
+                    <div class="header">Warning</div>
+                    <div class="info">
+                        <div class="video">
+                            <div class="videoContainer">
+                                <img [src]="contentMap[messageContent().contentId!].thumbnail" alt="">
+                                <div class="contentName">{{contentMap[messageContent().contentId!].contentName}}</div>
+                            </div>
+                        </div>
+                        <div class="instructions">
+                            You have 48 hours to complete this video. Failure to complete this video will result in mana being returned to the buyers.
+                        </div>
+                    </div>
+                }
+                @case (MessageEnum.ApprovedChannel) {
+                    <div class="header">Approved Channel</div>
+                    <div class="info">
+                        <div class="instructions">
+                            The channel <a>{{channelMap[messageContent().channelId!].channelName}}</a> has been approved.
+                        </div>
+                        <div class="instructions">
+                            You and your audience will now be able to fund this channel.
+                        </div>
+                        <div class="instructions">
+                            It's important to note there is a threshold you must maintain to continue purchasing content on Sivantis.
+                            The threshold is <a>{{minAWV * .9}}</a> average weekly viewers. 
+                            If you fall below this number, you will no longer be able to purchase content until you regain this threshold.
+                        </div>
+                    </div>
+                }
+                @case (MessageEnum.DisapprovedChannel) {
+                    <div class="header">Disapproved Channel</div>
+                    <div class="info">
+                        <div class="instructions">
+                            Unfortunately, the channel <a>{{channelMap[messageContent().channelId!].channelName}}</a> has been disapproved. The reason:
+                        </div>
+                        <div class="instructions reason">{{messageContent().extraInfo[0]}}</div>
+                        <div class="instructions">
+                            Don't worry. Your channel isn't going anywhere yet. Fix the problem then head over to your channel page and resubmit your request. You can resubmit once a day, so check back in around this time tomorrow. 
+                        </div>
+                    </div>
+                }
+                @case(MessageEnum.ArchonPass) {
+                    <div>
+                        <div class="header">Archon Pass Purchase</div>
+                        <div class="info">
+                            <div class="instructions">
+                                You have successfully purchased <a>Archon Pass</a>.
+                            </div>
+                        </div>
+                    </div>
+                    
+                }
+                @case (MessageEnum.MasterPass) {
+                    <div>
+                        <div class="header">MasterPass Pass Purchase</div>
+                        <div class="info">
+                            <div class="instructions">
+                                You have successfully purchased <a>Master Pass</a>.
+                            </div>
+                        </div>
+                    </div>
+                }
+                @case (MessageEnum.ChannelPayment) {
+                    <div>
+                        <div class="header">Channel Payment</div>
+                        <div class="info">
+                            <div class="video">
+                                <div class="videoContainer">
+                                    <img [src]="contentMap[messageContent().contentId!].thumbnail" alt="">
+                                    <div class="contentName">{{contentMap[messageContent().contentId!].contentName}}</div>
+                                </div>
+                            </div>
+                            <div class="instructions">
+                                <a>{{channelMap[messageContent().channelId!].channelName}}</a> has successfully purchased the video above.
+                                You can view the payment with this transaction hash:
+                            </div>
+                            <div class="instructions">
+                                <a class="transactionHash" href="https://polygonscan.com/tx/{{messageContent().transactionHash}}" target="_blank">Transaction Hash</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+                @case (MessageEnum.ChannelPendingPayment) {
+                    <div>
+                        <div class="header">Channel Pending Payment</div>
+                        <div class="info">
+                            <div class="video">
+                                <div class="videoContainer">
+                                    <img [src]="contentMap[messageContent().contentId!].thumbnail" alt="">
+                                    <div class="contentName">{{contentMap[messageContent().contentId!].contentName}}</div>
+                                </div>
+                            </div>
+                            <div class="instructions">
+                                <a>{{channelMap[messageContent().channelId!].channelName}}</a> has successfully placed an order for the video above.
+                            </div>
+                            <div class="instructions">
+                                You will spend {{manaAmount() | numberFormat}} Mana (${{dollarAmount() | numberFormat}})
+                            </div>
+                        </div>
+                    </div>
+                }
+                @case (MessageEnum.ChannelRefund) {
+                    <div>
+                        <div class="header">Channel Refund</div>
+                        <div class="info">
+                            <div class="video">
+                                <div class="videoContainer">
+                                    <img [src]="contentMap[messageContent().contentId!].thumbnail" alt="">
+                                    <div class="contentName">{{contentMap[messageContent().contentId!].contentName}}</div>
+                                </div>
+                            </div>
+                            <div class="instructions">
+                                <a>{{channelMap[messageContent().channelId!].channelName}}</a> has been successfully refunded for the video above.
+                                You can view the refund with this transaction hash:
+                            </div>
+                            <div class="instructions">
+                                <a class="transactionHash" href="https://polygonscan.com/tx/{{messageContent().transactionHash}}" target="_blank">Transaction Hash</a>
+                            </div>
+                            <div class="instructions">
+                                You've been refunded {{manaAmount() | numberFormat}} Mana 
+                            </div>
+                        </div>
+                    </div>
+                }
+                @case (MessageEnum.UpdatedPersonalWallet) {
+                    <div>
+                        <div class="header">Updated Personal Wallet</div>
+                        <div class="info">
+                            <div class="instructions">
+                                <a>{{this.User().personalWallet}}</a> has been successfully set.
+                                You can view the refund with this transaction hash:
+                            </div>
+                            <div class="instructions">
+                                <a class="transactionHash" href="https://polygonscan.com/tx/{{messageContent().transactionHash}}" target="_blank">Transaction Hash</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+                @case (MessageEnum.ChannelPendingRefund) {
+                    <div>
+                        <div class="header">Channel Refund Pending</div>
+                        <div class="info">
+                            <div class="video">
+                                <div class="videoContainer">
+                                    <img [src]="contentMap[messageContent().contentId!].thumbnail" alt="">
+                                    <div class="contentName">{{contentMap[messageContent().contentId!].contentName}}</div>
+                                </div>
+                            </div>
+                            <div class="instructions">
+                                <a>{{channelMap[messageContent().channelId!].channelName}}</a> has been successfully ordered a refund for the video above.
+                            </div>
+                            <div class="instructions">
+                                You will be refunded {{manaAmount() | numberFormat}} Mana 
+                            </div>
+                        </div>
+                    </div>
+                }
+                @case (MessageEnum.PaymentCancellation) {
+                    <div>
+                        <div class="header">Payment Canceled</div>
+                        <div class="info">
+                            <div class="video">
+                                <div class="videoContainer">
+                                    <img [src]="contentMap[messageContent().contentId!].thumbnail" alt="">
+                                    <div class="contentName">{{contentMap[messageContent().contentId!].contentName}}</div>
+                                </div>
+                            </div>
+                            <div class="instructions">
+                                <a>{{channelMap[messageContent().channelId!].channelName}}</a> has been successfully cancelled the video above.
+                            </div>
+                        </div>
+                    </div>
+                }
+                
+                @case (MessageEnum.FailedToSendEmails) {
+                    <div>
+                        <div class="header">Failed To Send Emails</div>
+                        <div class="info">
+                            <div class="video">
+                                <div class="videoContainer">
+                                    <img [src]="contentMap[messageContent().contentId!].thumbnail" alt="">
+                                    <div class="contentName">{{contentMap[messageContent().contentId!].contentName}}</div>
+                                </div>
+                            </div>
+                            <div class="instructions" style="text-align: start;">
+                                Unfortunate. You had the video above scheduled for <a class="date">{{contentMap[messageContent().contentId!].releaseDate}}</a> and fell short.
+                                All your buyers will have their mana returned.
+                                The video above will now be inactive and all your content will be labeled as <a class="scum">SCUM</a> until you finish a video successfully on Sivantis.
+                            </div>
+                            <div class="instructions" style="text-align: start;">
+                                Why did this happen? The day before your set release date, you received a "Youtube Emails" message.
+                                In this message you were supposed to share this video with all your buyers. 
+                                You will know if you did it successfully if you clicked on all the checkboxes the message is no longer flashing gold.
+                            </div>
+                            <div class="instructions" style="text-align: start;">
+                                Don't let this discourage you.
+                                You can always reactivate this content and try again.
+                                Try not to let this happen again.
+                            </div>
+                        </div>
+                    </div>
+                }
+                @case (MessageEnum.SentVideo) {
+                    <div>
+                        <div class="header">Sent Video</div>
+                        <div class="info">
+                            <div class="video">
+                                <div class="videoContainer">
+                                    <img [src]="contentMap[messageContent().contentId!].thumbnail" alt="">
+                                    <div class="contentName">{{contentMap[messageContent().contentId!].contentName}}</div>
+                                </div>
+                            </div>
+                            <a class="link" href="https://www.youtube.com/watch?v={{contentMap[messageContent().contentId!].youtubeMainVideoID}}" target="_blank">Watch Video</a>
+                            <div class="instructions">
+                                This video is ready for your viewing. Make sure the youtube account you're logged in as is the same email you have on file.
+                            </div>
+                            <div class="instructions">
+                                Have any issues with the video? Send in a report.
+                            </div>
+                            <div class="report">
+                                <button class="button" (click)="reportVideo(contentMap[messageContent().contentId!].contentId)">Report Video</button>
+                            </div>
+                        </div>
+                    </div>
+                }
+                @default {
+                    <div>
+                        <div class="header">Message Center</div>
+                        <div class="info">
+                            <div class="instructions">
+                            Welcome to your message center.
+                            This is where you'll get notified on your payments, rank, and video status.
+                            You can view any of your messages by clicking the messages on the left panel.
+                            Any message with a dot in front of it is marked as unread. 
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</body>

@@ -1,0 +1,168 @@
+<body>
+    <div class="sub-Header">
+        <h2>Settings</h2>
+    </div>
+    <div class="settings">
+        <div class="title">User ID</div>
+        <hr class="custom-hr">
+        <div style="padding-left: 10px;">{{User().userId}}</div>
+        <hr class="custom-hr">
+        <div style="margin-bottom: 20px;"></div>
+        <div class="title">Personal Wallet</div>
+        <hr class="custom-hr">
+        <div style="display: flex; align-items: center;">
+            @if (User().personalWallet; as personalWallet) {
+                <div style="padding-left: 10px; padding-right: 10px;">{{personalWallet | addressShortener}}</div>
+                <button class="form-button" (click)="connectWallet()">Change Wallet</button>     
+            } @else {
+                <div style="padding-left: 10px;"></div>
+                <button class="form-button" (click)="connectWallet()">Connect Wallet</button>
+            }
+        </div>
+        <hr class="custom-hr">
+        <div style="margin-bottom: 20px;"></div>   
+        <div class="title">Username</div>
+        <hr class="custom-hr">
+            <form [formGroup]="usernameForm" (ngSubmit)="changeUsername()" class="form"  style="padding-left: 10px;">
+                <div class="form-Info" >
+                    <div class="input-box" [ngClass]="{ 'error-Border': usernameForm.get('username')?.invalid && usernameForm.get('username')?.touched }">
+                        <input type="text" id="username" formControlName="username" required>
+                    </div>
+
+            
+                    @if (usernameForm.get('username')?.touched && usernameForm.get('username')?.hasError('pattern') || usernameForm.get('username')?.hasError('required')) {
+                    <div class="error-message">
+                        Username must be between 3 - 15 characters long and contain no spaces.
+                    </div>
+                    }
+            
+                    @if (usernameForm.get('username')?.value != username() && usernameForm.get('username')?.hasError('usernameTaken')) {
+                    <div class="error-message">
+                        Username already taken.
+                    </div>
+                    }
+            
+                    <button type="submit" class="form-button" [disabled]="usernameForm.get('username')?.invalid || usernameForm.get('username')?.value == username()">
+                        Change Username
+                    </button>
+                </div>
+            </form>
+        <hr class="custom-hr">
+        <div style="margin-bottom: 20px;"></div>
+        <div class="title">Password</div>
+        <hr class="custom-hr">
+            <form [formGroup]="passwordForm" (ngSubmit)="changePassword()" class="form" style="padding-left: 10px;">
+                <div class="form-Info">
+            
+                    <!-- Current Password -->
+                    <div class="input-Container">
+                        <div class="input-box password" [class.error-Border]="currentPasswordHasError()">
+                            <input [attr.type]="showCurrentPassword() ? 'text' : 'password'" id="currentPassword"
+                                formControlName="currentPassword"
+                                autocomplete="off"
+                                readonly
+                                onfocus="this.removeAttribute('readonly');"
+                                required>
+                            <label for="currentPassword">Current Password</label>
+                        </div>
+                        <span class="icon" [class.error-Border]="currentPasswordHasError()"
+                            (click)="showCurrentPassword.set(!showCurrentPassword())">
+                            <i class="fa-solid" [class.fa-eye]="showCurrentPassword()"
+                                [class.fa-eye-slash]="!showCurrentPassword()"></i>
+                        </span>
+                    </div>
+            
+                    <!-- New Password -->
+                    <div class="input-Container">
+                        <div class="input-box password" [class.error-Border]="newPasswordHasError()">
+                            <input [attr.type]="showNewPassword() ? 'text' : 'password'" id="newPassword"
+                                formControlName="newPassword" required>
+                            <label for="newPassword">New Password</label>
+                        </div>
+                        <span class="icon" [class.error-Border]="newPasswordHasError()"
+                            (click)="showNewPassword.set(!showNewPassword())">
+                            <i class="fa-solid" [class.fa-eye]="showNewPassword()" [class.fa-eye-slash]="!showNewPassword()"></i>
+                        </span>
+                    </div>
+            
+                    <!-- Confirm Password -->
+                    <div class="input-Container">
+                        <div class="input-box password" [class.error-Border]="confirmPasswordHasError()">
+                            <input [attr.type]="showConfirmPassword() ? 'text' : 'password'" id="confirmNewPassword"
+                                formControlName="confirmNewPassword" required>
+                            <label for="confirmNewPassword">Confirm Password</label>
+                        </div>
+                        <span class="icon" [class.error-Border]="confirmPasswordHasError()"
+                            (click)="showConfirmPassword.set(!showConfirmPassword())">
+                            <i class="fa-solid" [class.fa-eye]="showConfirmPassword()"
+                                [class.fa-eye-slash]="!showConfirmPassword()"></i>
+                        </span>
+                    </div>
+            
+                    <!-- Error Messages (Evaluated strictly from Signals) -->
+                    @if (showComplexityRequirements()) {
+                    <div class="error-message password">
+                        <div>Password must contain:</div>
+                        <ul>
+                            <li>8 - 20 characters</li>
+                            <li>At least 1 uppercase letter</li>
+                            <li>At least 1 digit</li>
+                            <li>At least 1 special character</li>
+                        </ul>
+                    </div>
+                    }
+                    @else if (confirmPasswordHasError()) {
+                    <div class="error-message">The new password doesn't match.</div>
+                    }
+                    @else if (isSamePasswordError()) {
+                    <div class="error-message">The old password and new password match.</div>
+                    }
+            
+                    <!-- Submit Button -->
+                    <button type="submit" class="form-button" [disabled]="isSubmitDisabled()">
+                        Change Password
+                    </button>
+            
+                </div>
+            </form>
+        <hr class="custom-hr">
+        <div style="margin-bottom: 20px;"></div>
+        <div class="title">Email</div>
+        <hr class="custom-hr">
+            <div class="form-Info" style="display: flex; align-items: center;">
+                <div class="userEmail" style="padding-left: 10px; padding-right: 10px;">{{User().email}}</div>
+                <button class="form-button" (click)="changeEmail()">Change Email</button>
+            </div>
+        <hr class="custom-hr">
+        <div style="margin-bottom: 20px;"></div>
+        <div class="title">Two Factor Authentication</div>
+        <hr class="custom-hr">
+            <div class="form-Info" style="padding-left: 10px; padding-right: 10px;">
+                <div class="form-Text warning">DO NOT DISPLAY THE QR CODE TO OTHERS.</div>
+                <div class="form-Text">To enable Two Factor Authentication, you must first download any of the Time-based One-Time
+                    Password (TOTP) apps such as, Google Authenticator, Microsoft Authenticator, Duo Mobile, ect...</div>
+                <div style="margin-bottom: 10px;"></div>
+                @if (User().mfaEnabled) {
+                <button class="form-button" (click)="toggle2FA()">Disable TFA</button>
+                }
+                @else {
+                <button class="form-button" (click)="toggle2FA()">Enable TFA</button>
+                }
+            </div>
+        <hr class="custom-hr">
+        <div style="margin-bottom: 20px;"></div>
+        <div class="title">Delete Account</div>
+        <hr class="custom-hr">
+            <div class="delete-container" style="padding-left: 10px; padding-right: 10px;">
+                <div class="form-Text">
+                    In order to delete your account, you need to wait till all your uploaded content is inactive.
+                    You can restore your account by logging in within 30 days.
+                    After your account is deleted, Sivantis cannot send weekly mana to your wallet. Make sure you withdraw all your
+                    funds.
+                </div>
+            
+                <button class="delete-Button" (click)="deleteUser()">Delete Account</button>
+            </div>
+        <hr class="custom-hr" style="margin-bottom: 50px;">
+    </div>
+</body>

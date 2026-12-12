@@ -1,0 +1,125 @@
+<body>
+    @if (loading()) {
+        <div class="loading-screen">
+            <div class="loader"></div>
+            <p>Loading...</p>
+        </div>
+    }
+    <div class="body">
+        <div class="body-container">
+            <div class="videoInfo-Container">
+                <div class="image" (click)="navigateToYouTubeTrailer()">
+                    <img class="thumbnail" (click)="navigateToYouTubeTrailer()" [src]="videoInfo().thumbnail" alt="">
+                    <div class="image-Content">
+                        Watch Trailer
+                    </div>
+                </div>
+                <div class="video-Descriptors">
+                    <div class="layer-One">
+                        <div class="content-Status">
+                            <div class="contentName" [ngClass]="getStatusClass(videoInfo().contentEnum)">{{addSpaceBeforeUppercase(videoInfo().contentEnum)}}</div>
+                            @if (videoInfo().isViolator) {<div class="isViolator">SCUM</div>}
+                        </div>
+                        <div class="duration">Duration: 
+                            @if (videoInfo().duration) {<div class="video-duration">{{formatDuration(videoInfo().duration!)}}</div>}
+                            @else {<div class="not-Available">N/A</div> }
+                        </div>
+                    </div>
+                    <div class="layer-Two">
+                        <div class="youtube-Info">
+                            <img class="youtubeProfilePicture" src="{{videoInfo().youtubeProfilePicture}}" alt="">
+                            <div class="descriptors">
+                                <div class="contentName">{{videoInfo().contentName}}</div>
+                                <div class="youtubeUsername">{{videoInfo().youtubeUsername}} </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="layer-Three">
+                        <div class="descriptors">
+                            <div class="hype">{{videoInfo().hype | numberFormat}} hype</div>
+                            <div class="dot"></div>
+                            <div class="releaseDate">{{videoInfo().releaseDate | formateDate}}</div>
+                        </div>
+                        <div class="video-Buttons">
+                            <div class="payLater" (click)="payLater()">
+                                <button class="payLater-Button">Pay Later</button>
+                                <div class="payLater-Status">
+                                    @if (onPayLater()) {<i class="fa-solid fa-check"></i>}
+                                    @else {<i class="fa-solid fa-plus"></i>}
+                                </div>
+                            </div>
+                            
+                            <div class="watchTrailer" (click)="navigateToYouTubeTrailer()">
+                                <button class="watchTrailer-Button">Watch Trailer</button>
+                            </div>                
+                        </div>
+                    </div>
+                    <div class="description">{{videoInfo().description}}</div>
+                </div>
+            </div>
+            <div class="middle">
+                @if (isLoggedIn()) {
+                    <div class="manaPrice">
+                        ${{(MANA_PRICE() ?? 0).toFixed(2)}}
+                        <img class="decentralandLogo" src="{{decentralandLogo}}" alt=""> Mana
+                    </div>
+                }
+                @if (channel().length != 0 && channel()[0].channelStatus === "Approved") {
+                    <div class="cost">Cost: ${{(getCost(videoInfo().contentType) * this.userChannelAWV()) | numberFormat}}</div>
+                }
+                <div class="channel-Contents">
+                    @if (channel().length != 0 && channel()[0].channelStatus === "Approved") {
+                        <div class="linked-Channel">
+                            <div class="channelbalance">
+                                <div class="header">Channel balance</div>
+                                <div>{{channelManabalance() | numberFormat}} mana (${{(channelManabalance() * (MANA_PRICE() ?? 0)) | numberFormat}})</div>
+                            </div>
+                            <div class="buy">
+                                @if (hasPurchased()) {
+                                    <div>
+                                        <button class="mainButton" [disabled]="loading() || !isActive()" (click)="openCancelModal()">Cancel Purchase</button>
+                                    </div>
+                                }
+                                @else {
+                                    <div class="purchase">
+                                        <button class="mainButton" [disabled]="loading() || !isActive()" (click)="purchase()">Buy</button>
+                                        <div style="margin-bottom: 15px;"></div>
+                                        <button class="mainButton" style="opacity: 0; cursor:default;" [disabled]="loading() || !isActive()" (click)="openWatchNowPayLaterModal()">Watch Now, Pay Later</button>
+                                    </div>
+                                }
+                            </div>
+                            <div class="fund-Channel">
+                                <button class="mainButton" (click)="openFundChannelModal()">Fund Channel</button>
+                            </div>
+                            <div class="get-More-Mana">
+                                <button class="mainButton" (click)="getMoreMana()">Get More Mana</button>
+                            </div>
+                        </div>
+                    }
+                    @else {
+                        <div class="linked-Channel">
+                            <div class="createNewChannel" >
+                                <button class="mainButton" (click)="createChannel($event)">Create New Channel</button>
+                            </div>
+                            <div class="createNewChannel">
+                                <button routerLink="/" class="mainButton">Back Home</button>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>  
+            <div class="right-side">
+                <div class="buy-Title">Owners (Available : {{maxNumberOfBuyers - videoInfo().buyers.length}})</div> 
+                @for (buyer of videoInfo().buyers; track $index) {
+                    <div class="buyers" >     
+                        @if (this.channel().length > 0 && buyer.buyerId  === this.channel()[0].channelId) {<div class="buyer-ChannelName">{{this.channel()[0].channelName}}</div>}
+                        @else {<div class="buyer-ChannelName">{{contentBuyers()[buyer.buyerId]}}</div>}
+                        
+                        <div class="buyer-Amount">{{buyer.manaAmount| numberFormat}}</div>
+                        <img class="decentralandLogo" src="{{decentralandLogo}}" alt=""> 
+                    </div>
+                }    
+            </div>
+        </div>
+    </div>
+</body>

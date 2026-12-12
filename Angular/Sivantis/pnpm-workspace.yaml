@@ -1,0 +1,6 @@
+allowBuilds:
+  "@parcel/watcher": true
+  "@reown/appkit": true
+  esbuild: true
+  msgpackr-extract: true
+  lmdb: true

@@ -1,0 +1,27 @@
+<body>
+    <div class="sub-Header">
+        <h2>Tournament</h2>
+        <button class="mainButton" (click)="openPublish()">Publish</button>
+    </div>
+     <div class="channels">
+        @for (entry of entries(); track entry.tournamentEntryId) {
+        <div class="channel-card" >
+            <div class="logo" >
+                <img [src]="entry.youtubeLogo" [alt]="entry.name" />
+            </div>
+            <div class="card-Details">
+                <div class="layer-1">
+                    <div class="channel">{{entry.name}}</div>
+                </div>
+                <div class="layer-2">
+                    <div class="likes">Likes: {{entry.likes}}</div>
+                </div>
+            </div>
+        </div>
+        }
+        @if (done() && entries().length == 0) {
+            <div class="status-msg">No entries.</div>
+        }
+    </div>
+    <div #scrollSentinel class="scroll-sentinel" aria-hidden="true"></div>
+</body>

@@ -1,0 +1,562 @@
+[
+	{
+		"inputs": [
+			{
+				"internalType": "address",
+				"name": "_auctionAddress",
+				"type": "address"
+			},
+			{
+				"internalType": "address",
+				"name": "_channelAddress",
+				"type": "address"
+			},
+			{
+				"internalType": "address",
+				"name": "_warChestAddress",
+				"type": "address"
+			}
+		],
+		"stateMutability": "nonpayable",
+		"type": "constructor"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "string",
+				"name": "errorMessage",
+				"type": "string"
+			}
+		],
+		"name": "InvalidBSONObjectId",
+		"type": "error"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "address",
+				"name": "_newAddress",
+				"type": "address"
+			}
+		],
+		"name": "addAuthorizedAddress",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "string",
+				"name": "_channelId",
+				"type": "string"
+			},
+			{
+				"internalType": "string",
+				"name": "_channelName",
+				"type": "string"
+			},
+			{
+				"internalType": "uint256",
+				"name": "_averageWeeklyViewers",
+				"type": "uint256"
+			}
+		],
+		"name": "addChannel",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "string",
+				"name": "_userId",
+				"type": "string"
+			},
+			{
+				"internalType": "address",
+				"name": "_personalWallet",
+				"type": "address"
+			},
+			{
+				"internalType": "uint8",
+				"name": "_rank",
+				"type": "uint8"
+			}
+		],
+		"name": "addContentCreator",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "address",
+				"name": "",
+				"type": "address"
+			}
+		],
+		"name": "addressAuthorizationKey",
+		"outputs": [
+			{
+				"internalType": "string",
+				"name": "",
+				"type": "string"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "string",
+				"name": "contentId",
+				"type": "string"
+			}
+		],
+		"name": "auctionAccessKey",
+		"outputs": [
+			{
+				"internalType": "string",
+				"name": "",
+				"type": "string"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "string",
+				"name": "_channelId",
+				"type": "string"
+			},
+			{
+				"internalType": "string",
+				"name": "_newChannelName",
+				"type": "string"
+			}
+		],
+		"name": "changeChannelName",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "string",
+				"name": "channelId",
+				"type": "string"
+			}
+		],
+		"name": "channelAccessKey",
+		"outputs": [
+			{
+				"internalType": "string",
+				"name": "",
+				"type": "string"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "string",
+				"name": "_contentId",
+				"type": "string"
+			},
+			{
+				"internalType": "uint256",
+				"name": "_maxWinners",
+				"type": "uint256"
+			},
+			{
+				"internalType": "uint256",
+				"name": "_minEntryCost",
+				"type": "uint256"
+			},
+			{
+				"internalType": "address",
+				"name": "_creatorAddress",
+				"type": "address"
+			}
+		],
+		"name": "createNewAuction",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "string[]",
+				"name": "_userIds",
+				"type": "string[]"
+			}
+		],
+		"name": "increaseCreatorRanks",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "string",
+				"name": "str",
+				"type": "string"
+			}
+		],
+		"name": "isValidObjectId",
+		"outputs": [
+			{
+				"internalType": "bool",
+				"name": "",
+				"type": "bool"
+			}
+		],
+		"stateMutability": "pure",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"components": [
+					{
+						"internalType": "string",
+						"name": "channelId",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "contentCreatorId",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "contentId",
+						"type": "string"
+					},
+					{
+						"internalType": "uint256",
+						"name": "pricePerViewer",
+						"type": "uint256"
+					}
+				],
+				"internalType": "struct InterfaceModuleTest.PaymentRequest[]",
+				"name": "_requests",
+				"type": "tuple[]"
+			}
+		],
+		"name": "payForContent",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "string",
+				"name": "_contentId",
+				"type": "string"
+			},
+			{
+				"internalType": "uint256",
+				"name": "_maxWinners",
+				"type": "uint256"
+			},
+			{
+				"internalType": "uint256",
+				"name": "_minEntryCost",
+				"type": "uint256"
+			},
+			{
+				"internalType": "address",
+				"name": "_creatorAddress",
+				"type": "address"
+			}
+		],
+		"name": "reactivateAuction",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "address",
+				"name": "_addressAuthorizationKey",
+				"type": "address"
+			}
+		],
+		"name": "removeAuthorizedAddress",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"components": [
+					{
+						"internalType": "string",
+						"name": "contentId",
+						"type": "string"
+					},
+					{
+						"internalType": "string[]",
+						"name": "userIds",
+						"type": "string[]"
+					}
+				],
+				"internalType": "struct InterfaceModuleTest.ReturnBidsRequest[]",
+				"name": "_requests",
+				"type": "tuple[]"
+			}
+		],
+		"name": "returnBids",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "string[]",
+				"name": "_contentIds",
+				"type": "string[]"
+			}
+		],
+		"name": "sendMana",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"components": [
+					{
+						"internalType": "string",
+						"name": "contentCreatorId",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "contentId",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "channelId",
+						"type": "string"
+					}
+				],
+				"internalType": "struct InterfaceModuleTest.RefundRequest[]",
+				"name": "_requests",
+				"type": "tuple[]"
+			}
+		],
+		"name": "sendRefundPayments",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"components": [
+					{
+						"internalType": "string",
+						"name": "contentCreatorId",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "contentId",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "channelId",
+						"type": "string"
+					}
+				],
+				"internalType": "struct InterfaceModuleTest.RefundRequest[]",
+				"name": "_requests",
+				"type": "tuple[]"
+			}
+		],
+		"name": "sendWatchNowPayLaterRefundPayments",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "string[]",
+				"name": "_userIds",
+				"type": "string[]"
+			}
+		],
+		"name": "sendWeeklyMana",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "string[]",
+				"name": "_contentIds",
+				"type": "string[]"
+			}
+		],
+		"name": "setAuctionToNotPurchasable",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"components": [
+					{
+						"internalType": "string",
+						"name": "channelId",
+						"type": "string"
+					},
+					{
+						"internalType": "uint256",
+						"name": "newAverageWeeklyViewers",
+						"type": "uint256"
+					}
+				],
+				"internalType": "struct InterfaceModuleTest.ViewerUpdate[]",
+				"name": "_updates",
+				"type": "tuple[]"
+			}
+		],
+		"name": "updateAverageWeeklyViewers",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"components": [
+					{
+						"internalType": "string",
+						"name": "userId",
+						"type": "string"
+					},
+					{
+						"internalType": "address",
+						"name": "newPersonalWallet",
+						"type": "address"
+					}
+				],
+				"internalType": "struct InterfaceModuleTest.WalletUpdate[]",
+				"name": "_updates",
+				"type": "tuple[]"
+			}
+		],
+		"name": "updatePersonalWallets",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "string",
+				"name": "contentCreatorId",
+				"type": "string"
+			}
+		],
+		"name": "warChestAccessKey",
+		"outputs": [
+			{
+				"internalType": "string",
+				"name": "",
+				"type": "string"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"components": [
+					{
+						"internalType": "string",
+						"name": "channelId",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "contentCreatorId",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "contentId",
+						"type": "string"
+					},
+					{
+						"internalType": "uint256",
+						"name": "pricePerViewer",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint8",
+						"name": "paymentIncrements",
+						"type": "uint8"
+					}
+				],
+				"internalType": "struct InterfaceModuleTest.WatchNowPayLaterRequest[]",
+				"name": "_requests",
+				"type": "tuple[]"
+			}
+		],
+		"name": "watchNowPayLater",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"components": [
+					{
+						"internalType": "string",
+						"name": "channelId",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "contentId",
+						"type": "string"
+					}
+				],
+				"internalType": "struct InterfaceModuleTest.PaymentPlanCredentials[]",
+				"name": "_keys",
+				"type": "tuple[]"
+			}
+		],
+		"name": "watchNowPayLaterPayments",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	}
+]

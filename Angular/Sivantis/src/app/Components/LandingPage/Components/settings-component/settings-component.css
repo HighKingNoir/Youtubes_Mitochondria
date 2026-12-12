@@ -1,0 +1,159 @@
+.sub-Header {
+    position: relative;
+    display: flex;
+    top: 70px;
+    height: 50px;
+    width: calc(100% - 220px);
+    left: 200px;
+    align-items: center;
+    justify-content: center;
+    color: white;
+
+}
+
+.settings {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    left: 200px;
+    width: calc(100% - 220px);
+    top: 80px;
+    color: white;
+    .title{
+        font-size: 20px;
+    }
+    .custom-hr {
+        border: none;
+        border-top: 3px solid #60656c;
+        margin: 10px 0;
+    }
+    .form-button {
+        padding: 5px;
+        border: 2px solid rgb(76, 76, 76);
+        border-radius: 10px;
+        background-color: rgb(200, 200, 200);
+        font-size: 15px;
+    
+    }
+    .form-button:hover {
+        background-color: #a2aab4;
+    }
+
+    .input-box {
+        position: relative;
+        width: 195px;
+        height: 40px;
+        border-radius: 10px;
+        margin: 15px 0;
+        display: flex;
+        flex-direction: column;
+        background-color: rgb(95, 95, 95);
+        border: 1px solid rgb(195, 195, 195);
+    }
+
+    .input-box label {
+        position: absolute;
+        top: 58%;
+        left: 5px;
+        transform: translateY(-65%);
+        font-size: 1em;
+        color: white;
+        font-weight: 500;
+        pointer-events: none;
+        transition: .5s;
+        padding-left: 5px;
+    }
+
+    .input-box input:focus~label,
+    .input-box input:valid~label {
+        top: -10px;
+
+    }
+
+    .input-box input {
+        color: rgb(19, 19, 19);
+        width: 100%;
+        height: 100%;
+        background: transparent;
+        outline: none;
+        border: none;
+        font-size: 1em;
+        font-weight: 600;
+        padding-left: 10px;
+        padding-right: 5px;
+    }
+
+    .input-box.password {
+        border-top-right-radius: 0px;
+        border-bottom-right-radius: 0px;
+    }
+}
+
+.text{
+    background-color: transparent;
+}
+
+.input-Container {
+    display: flex;
+    align-items: center;
+}
+
+.delete-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-Text {
+    text-align: start;
+}
+
+.delete-Button{
+    padding: 5px;
+    color: white;
+    border: 2px solid rgb(190, 1, 1);
+    border-radius: 10px;
+    background-color: rgb(60, 0, 0);
+    font-size: 15px;
+    align-self: center;
+}
+
+.form-Text.warning {
+    color: lightcoral;
+}
+
+.error-message {
+    text-align: start;
+    color: lightcoral;
+    margin-bottom: 5px;
+}
+
+.input-box.error-Border {
+    border: 2px solid red;
+    border-bottom-right-radius: 0px;
+    border-top-right-radius: 0px;
+}
+
+.icon.error-Border {
+    border: 2px solid red;
+    border-bottom-left-radius: 0px;
+    border-top-left-radius: 0px;
+}
+
+.icon {
+    position: relative;
+    font-size: 1.2em;
+    color: white;
+    line-height: 57pex;
+    background-color: gray;
+    height: 40px;
+    align-items: center;
+    display: flex;
+    padding-left: 10px;
+    padding-right: 10px;
+    border-radius: 10px;
+    border-bottom-left-radius: 0px;
+    border-top-left-radius: 0px;
+    border: 1px solid rgb(195, 195, 195);
+    cursor: pointer;
+}

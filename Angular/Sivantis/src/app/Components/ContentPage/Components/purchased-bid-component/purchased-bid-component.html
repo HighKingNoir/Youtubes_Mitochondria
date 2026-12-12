@@ -1,0 +1,57 @@
+<body>
+    <div class="sub-Header">
+        <h2>Purchased Bids</h2>
+    </div>
+    <div class="displayVideos">
+        @for (video of purchasedBids(); let i = $index; track video.contentId) {
+            <div class="card">
+                <div class="thumbnail">
+                    <img src="{{video.contentData.thumbnail}}" alt="">
+                </div>
+                <div class="card-Details">
+                    <div class="layer-1" [ngClass]="getStatusClass(video.status)">
+                        <div class="group-1">
+                            <div class="contentEnum">{{getStatus(video.status)}}</div>
+                        </div>
+                        <div class="group-2" (click)="$event.stopPropagation()">
+                            <div class="edit" placement="bottom-end" ngbDropdown container="body">
+                                <i class="fa-solid fa-ellipsis-vertical no-caret" id="dropdownBasic1" ngbDropdownToggle></i>
+                                <div ngbDropdownMenu aria-labelledby="dropdownBasic1">
+                                    <button ngbDropdownItem class="dropdownItem" (click)="viewPage(video.contentData.contentId)"><i class="fa-solid fa-video"></i>View Page</button>
+                                    @if (video.contentData.contentEnum === 'InProgress' && video.status === 'Purchased') {<button ngbDropdownItem class="dropdownItem" (click)="watchVideo(video.contentData.youtubeMainVideoID!)"><i class="fa-brands fa-youtube"></i>Watch Video</button>}
+                                    <button ngbDropdownItem class="dropdownItem" (click)="watchVideo(video.contentData.youtubeTrailerVideoID)"><i class="fa-solid fa-play"></i>Watch Trailer</button>
+                                    @if (video.contentData.contentEnum === 'InProgress' && video.status === 'Purchased') {<button ngbDropdownItem class="dropdownItem" (click)="reportVideo(video.contentData.contentId)"><i class="fa-solid fa-triangle-exclamation"></i>Report</button>}
+                                    @if (video.status === 'RefundedPurchase') {<button ngbDropdownItem class="dropdownItem delete" (click)="deleteVideo(video.contentData)"><i class="fa-solid fa-trash"></i>Remove</button>}
+                                    <button ngbDropdownItem class="dropdownItem" (click)="viewTransactionHash(video.transactionHash)"><i class="fa-solid fa-receipt"></i>View TransactionHash</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="layer-2">
+                        <div class="contentType">{{video.contentData.contentType}}</div>
+                        <div class="dot"></div>
+                        <div class="title">{{video.contentData.contentName}}</div>
+                    </div>
+                    <div class="layer-3">
+                        <div class="releaseDate">{{video.contentData.releaseDate | formateDate}}</div>
+                    </div>
+                    <div class="layer-4">
+                        <div class="text">Mana Spent: </div>
+                        <div class="buyers">{{video.manaAmount.toString() | manaStringFormat}}</div>
+                    </div>
+                    <div class="layer-5">
+                        @if (video.status === "PendingPurchase") {
+                            <div class="text">Status: </div>
+                            <div class="hype" [ngClass]="getContentionClass(video)">
+                                {{ getContention(video) }}
+                            </div>      
+                        }
+                                  
+                    </div>
+                </div>
+            </div>
+        }
+        <div #scrollSentinel></div>
+    </div>
+        
+    </body>

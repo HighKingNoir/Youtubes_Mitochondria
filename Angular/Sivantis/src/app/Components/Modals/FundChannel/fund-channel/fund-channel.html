@@ -1,0 +1,31 @@
+<div class="modal-body">
+    <div class="wallet-Contents">
+        @if (connectedWallet()) {
+            <div class="linked-Wallets" >
+                <div class="userAddress">
+                    <div>Connected Wallet</div>
+                    <div class="swap-Address">
+                        <div>{{connectedWallet()! | addressShortener}}</div>
+                        <div>({{accountbalance() | numberFormat}} Mana)</div>
+                    </div>
+                </div>
+                <button class="mainButton" (click)="getMoreMana()">Get More Mana</button>
+                <button class="mainButton" (click)="disconnect()">Switch Wallet</button>
+                <div class="input-box" [formGroup]="manaForm" [class.clicked]="isClicked()" (click)="toggleClick()">
+                    @if (!isClicked()) {<div class="mainButton">Fund Channel</div>}
+                    @else {
+                        <input type="text" placeholder="Mana"name="amountOfMana" id="amountOfMana" formControlName="amountOfMana" required />
+                        <button class="fund-button" [disabled]="loading()" (click)="fundChannel()">Fund</button>
+                    }
+                </div>
+            </div>
+        }
+        @else {
+            <div>
+                <div>Connect a crypto wallet to fund this channel.</div>
+                <button class="connectWallet-Button" (click)="this.activeModal.close('connecting Wallet')">Connect Wallet</button>
+            </div>
+        }
+    </div>
+</div>
+

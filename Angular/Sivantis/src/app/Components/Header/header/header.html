@@ -1,0 +1,91 @@
+<header>
+    <div class="alert-Container">
+        @for (alert of alertService.alerts(); track alert) {
+        <ngb-alert class="custom-fade-alert" [type]="alert.type" [dismissible]="false">
+            {{ alert.message }}
+        </ngb-alert>
+        }
+    </div>
+    <h1 class="navbar-brand" routerLink=""><img src="assets/Logo.png"> Sivantis</h1>
+    @if (isLoggedIn()) {
+    <div class="navigation">
+        <ul>
+            <li class="list">
+                <a routerLink="">
+                    <span class="icon"><i class="fa-solid fa-house-chimney"></i></span>
+                </a>
+            </li>
+            <li class="list">
+                <a routerLink="/Content">
+                    <span class="icon"><i class="fa-solid fa-video"></i></span>
+                </a>
+            </li>
+            @if (User().role === 'ADMIN') {
+            <li class="list">
+                <a routerLink="/AuthorizedUser/AdminDashboard">
+                    <span class="icon"><i class="fa-solid fa-user-secret"></i></span>
+                </a>
+            </li>
+            }
+            <li class="list dropleft">
+                <a id="dropdownMenuButton" ngbDropdown placement="bottom-end" autoClose="outside">
+                    <span class="icon"><i class="fa-sharp fa-solid fa-bell" id="dropdownBasic1"
+                            ngbDropdownToggle></i></span>
+                    <div ngbDropdownMenu aria-labelledby="dropdownBasic1" class="custom-dropdown-menu">
+                        <a class="dropdown-item header">Unread Messages</a>
+                        @for (message of unreadMessages(); track message.messageId; let i = $index) {
+                        <a class="dropdown-item messages">
+                            @if (i < calculatedValue) { <div class="messagesText">
+                                <div class="messageEnum" (click)="selectMessage(message, $event)">
+                                    {{ addSpaceBeforeUppercase(message.messageEnum) }}
+                                </div>
+
+                            </div>
+                            }
+                    @else if (i === calculatedValue && calculatedValue === unreadMessages().length - 1) {
+                    <div class="messagesText">
+                        <div class="messageEnum" (click)="selectMessage(message, $event)">
+                            {{ addSpaceBeforeUppercase(message.messageEnum) }}
+                        </div>
+                    </div>
+                    }
+                        @else if (i === calculatedValue && calculatedValue < unreadMessages().length - 1) { 
+                        <div
+                            class="messagesText">
+                            <div class="messageEnum text" routerLink="/Messages">More unread messages</div>
+                        </div>
+                        }
+                    </a>
+                    }
+                    <a class="dropdown-item footer" routerLink="/Messages">
+                        <div class="footerText">View All Messages</div>
+                    </a>
+                    </div>
+                </a>
+            @if (unreadMessages().length != 0) {
+                <div class="unreadMessagesAlert"></div>
+            }
+            </li>
+            <li class="list">
+                <a routerLink="/Cart">
+                    <span class="icon"><i class="fa-solid fa-cart-shopping"></i></span>
+                </a>
+            </li>
+            @if (payLaterCount() != 0) {
+                <div class="cartCounter">{{payLaterCount()}}</div>    
+            }
+            <li class="list">
+                <a (click)="logOut()">
+                    <span class="icon"><i class="fa-solid fa-right-from-bracket"></i></span>
+                </a>
+            </li>
+        </ul>
+    </div>
+    }
+    @else {
+    <div class="navigation">
+        <button class="login" (click)="logIn()">Login</button>
+        <button class="button btn-primary signin" (click)="signUp()">Sign up</button>
+    </div>
+    }
+</header>

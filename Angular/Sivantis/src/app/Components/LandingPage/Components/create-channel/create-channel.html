@@ -1,0 +1,87 @@
+<body>
+    @if (loading()) {
+        <div class="loading-screen">
+            <div class="loader"></div>
+            <p>Loading...</p>
+        </div>
+    }
+    <div class="sub-Header">
+        <div>Create Channel</div>
+    </div>
+    <div class="content">
+        <form [formGroup]="ChannelRequestForm">
+            <div class="channelName">
+                <div class="description">
+                    <div class="header">Channel Name</div>
+                    <div class="channelName-toolTip">
+                        <span class="icon" triggers="click" placement="right" ngbTooltip="Enter the name for your channel.
+                            Channel name cannot be changed in the future." container="body"><i class="fa-regular fa-circle-question"></i></span>
+                    </div>
+                </div>
+                <div class="channelName-Selection">
+                    <input type="text" id="channelName" name="channelName" required formControlName="channelName" (blur)="handleInputBlur()" #channelNameInput>
+                </div>
+            </div>
+            @if ( ChannelRequestForm.get('channelName')?.hasError('pattern') || ChannelRequestForm.get('channelName')?.hasError('required') && ChannelRequestForm.get('channelName')?.touched) {
+                <div class="error-message">
+                    Channel name must be between 3 - 20 charecters long and no spaces.
+                </div>
+            }
+            @if (ChannelRequestForm.get('channelName')?.hasError('channelNameTaken')) {
+                <div class="error-message">
+                    Channel name already Taken.
+                </div>
+            }
+            <div class="channelLogo">
+                <div class="description">
+                    <div class="header">Channel Logo</div>
+                    <div class="channelLogo-toolTip">
+                        <span class="icon" triggers="click" placement="right" ngbTooltip="Select the logo for your channel.
+                            Max 4MB." container="body"><i class="fa-regular fa-circle-question"></i></span>
+                    </div>
+                </div>
+                <div class="channelLogo-Selection">
+                    <label class="custom-file-input" for="channelLogo">{{logoSelectionString()}}</label>
+                    <input type="file" id="channelLogo" name="channelLogo" accept=".jpg, .jpeg, .png" class="hidden-input" (change)="onLogoChange($event)">
+                    @if (enteredChannelLogo()) {
+                        <img class="entered-Channel-Logo" src="{{enteredChannelLogo()}}" alt="">
+                    }
+                </div>
+            </div>
+            @if (channelLogoError()) {
+                <div class="error-message">
+                    Missing Channel Logo.
+                </div>
+            }
+            <div class="controlHeader" formArrayName="formControls">
+
+                <div class="streamer-Info">
+                    <div class="streamer-Info-Description">
+                        <div>Platform</div>
+                    </div>
+                    <div class="streamer-Info-Description">
+                        <div>Username</div>
+                    </div>
+                </div>    
+                @for (control of formControls.controls; let i = $index; track $index) {
+                    <div class="form-Section" [formGroupName]="i">
+                        <div class="input-Box">
+                            <div class="platform">{{control.value.platform}}</div>
+                            <div style="display: flex;">
+                                <div style="margin-right: 5px;">{{control.value.username}}</div>                        
+                                <button type="button" class="remove-Input" (click)="removeFormControl(i)"><i class="fa-solid fa-xmark" style="color: #c20000;"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="addForm">
+                @if (formControls.length < 3) {<button type="button" class="addForm-Button" (click)="addFormControl()"><i class="fa-solid fa-plus"></i>Add Streamer Channel (Max: 3)</button>}
+            </div>
+            <div class="submit">
+                <button class="createChannel" [disabled]="ChannelRequestForm.invalid || !loading" (click)="Submit()">Create Channel</button>
+            </div>
+        </form>
+    </div>
+    
+</body>

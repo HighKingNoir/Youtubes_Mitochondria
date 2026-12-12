@@ -1,0 +1,34 @@
+<div class="modal-body">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+    <h2 style="display: flex; justify-content: center;">Batch Purchase Summary</h2>
+
+    <div class="summary-stats">
+        <div class="stat-card success">
+        <span class="number">{{ data.successCount }}</span>
+        <span class="label">Successful Purchases</span>
+        </div>
+        <div class="stat-card failure">
+        <span class="number">{{ data.failCount }}</span>
+        <span class="label">Failed Purchases</span>
+        </div>
+    </div>
+
+    @if (data.failCount > 0) {
+        <div class="failure-details">
+        <h3 style="display: flex; justify-content: center;">Failure Reasons Breakdown</h3>
+        <ul>
+            @for (reason of getFailureReasons(); track reason) {
+            <li>
+                <span class="reason-text">{{ reason }}</span>
+                <span class="badge">{{ data.failureBreakdown[reason] }}</span>
+            </li>
+            }
+        </ul>
+        </div>
+    }
+
+    <div class="modal-actions">
+        <button class="mainButton" (click)="activeModal.dismiss('Cross click')">Got it</button>
+    </div>
+    </div>
+</div>

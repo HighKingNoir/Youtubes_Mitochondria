@@ -1,0 +1,69 @@
+<body>
+    <div class="sub-Header">
+        <h2>Created Content</h2>
+    </div>
+    <div class="displayVideos">
+        @for (video of createdContent(); let i = $index; track video.contentId) {
+            <div class="card">
+                <div class="thumbnail">
+                    <img src="{{video.thumbnail}}" alt="">
+                </div>
+                <div class="card-Details">
+                    <div class="layer-1" [ngClass]="getStatusClass(video.contentEnum, video.isComplete)">
+                        <div class="group-1">
+                            <div class="contentEnum">{{getStatus(video.contentEnum, video.isComplete)}}</div>
+                        </div>
+                        <div class="group-2" (click)="$event.stopPropagation()">
+                            <div class="edit" placement="bottom-end" ngbDropdown container="body">
+                                <i class="fa-solid fa-ellipsis-vertical no-caret" id="dropdownBasic1" ngbDropdownToggle></i>
+                                <div ngbDropdownMenu aria-labelledby="dropdownBasic1">
+                                    <button ngbDropdownItem class="dropdownItem" (click)="editVideo(video)"><i class="fa-solid fa-pen-to-square"></i>Edit</button>
+                                    <button ngbDropdownItem class="dropdownItem" (click)="viewPage(video.contentId, video.contentType)"><i class="fa-solid fa-video"></i>View Page</button>
+                                    @if (!video.isComplete) {<button ngbDropdownItem class="dropdownItem complete" (click)="completeVideo(video)"><i class="fa-solid fa-check"></i>Complete</button>}
+                                    <button ngbDropdownItem class="dropdownItem" (click)="reactivateVideo(video)"><i class="fa-solid fa-repeat"></i>Reactivate</button>
+                                    <button ngbDropdownItem class="dropdownItem delete" (click)="deleteVideo(video)"><i class="fa-solid fa-trash"></i>Delete</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="layer-2">
+                        <div class="contentType">{{video.contentType}}</div>
+                        <div class="dot"></div>
+                        <div class="title">{{video.contentName}}</div>
+                    </div>
+                    <div class="layer-3">
+                        <div class="releaseDate">{{video.releaseDate | formateDate}}</div>
+                    </div>
+                    <div class="layer-4">
+                        <div class="text">Buyers: </div>
+                        <div class="buyers">{{video.buyers.length}}</div>
+                    </div>
+                    <div class="layer-5">
+                        <div class="text">Hype: </div>
+                        <div class="hype" [ngClass]="getHypeClass(video.hype)">
+                            {{ video.hype | numberFormat }}
+                        </div>                
+                    </div>
+                </div>
+            </div>
+        }
+        @empty {
+            @if(!this.contentResource.isLoading()){
+                <div class="noVideos">
+                    @if (isLoggedIn()) {
+                        <div class="addVideos">
+                            <button class="mainButton" (click)="importYoutubeVideo()">Import Video</button>
+                        </div>
+                    }
+                    @else {
+                        <div class="youtubeSignIn">
+                            <button class="mainButton" (click)="LinkYoutube()"><img class="YoutubeLogo" [src]="YoutubeLogo" alt="">Sign into your Youtube Channel</button>
+                        </div>
+                    }
+                </div>   
+            }
+        }
+    <div #scrollSentinel></div>
+    </div>
+</body>
+

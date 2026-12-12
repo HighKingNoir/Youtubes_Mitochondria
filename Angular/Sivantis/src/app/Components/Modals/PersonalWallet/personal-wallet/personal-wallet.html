@@ -1,0 +1,37 @@
+<div class="modal-body">
+    <div class="wallet-Contents">
+        @if (connectedWallet()) {
+        <div class="linked-Wallets">
+            <div class="userAddress">
+                <div>Selected Wallet</div>
+                <div class="swap-Address">
+                    <div>{{connectedWallet()! | addressShortener}}</div>
+                </div>
+            </div>
+             @if (nextWalletChange()) {<div class="nextWalletChange">{{nextWalletChange()}}</div>}
+            <div>
+                <button class="connectWallet-Button decision" [disabled]="nextWalletChange()" (click)="connect()">Set As Personal Wallet</button>
+            </div>
+            <div>
+                <button class="connectWallet-Button decision" (click)="disconnect()">Use Another Wallet</button>
+            </div>
+        </div>
+        }
+        @else {
+        <div>
+            <div class="text">In order to post your first video on Sivantis, you must first connect a crypto wallet.
+            </div>
+            <button class="connectWallet-Button" [disabled]="nextWalletChange()" (click)="this.activeModal.close('connecting Wallet')">Connect Wallet</button>
+            @if (nextWalletChange()) {<div class="nextWalletChange">{{nextWalletChange()}}</div>}
+            
+            <div class="note">
+                Sivantis will NEVER ask for your private wallet information. Please keep your private wallet information safe and
+                secure.
+            </div>
+            <div class="note">
+                Wallet must be compatible with the polygon network. You may set a new wallet every 24 hours.
+            </div>
+        </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,116 @@
+<body>
+    @if (channelResource.isLoading()) {
+        <div class="loading-spinner">Loading...</div>
+        } @else if (channelResource.value(); as currentChannel) {
+        <div [ngClass]="{'banner': true, 'transparent-bg': hasBanner()}">
+            @if (currentChannel.channelBanner) {
+                <img class="channelBanner" [src]="currentChannel.channelBanner" alt="">
+            }
+        </div>
+        <div class="channelInfo-Container">
+            <div class="channelInfo">
+                <img class="channelLogo" [src]="currentChannel.channelLogo" alt="">
+                <div class="channelDescriptors" style="display: flex; flex-direction: column; margin-left: 15px;">
+                    <div class="layer-One">
+                        <div>{{currentChannel.channelName}}</div>
+                        @if (!isOwner() && isLoggedIn()) {
+                            <button (click)="subscribe()" class="subscribe-Button">
+                                @if (!isSubscribed()) {<div>Subscribe</div>}
+                                @else {<div>Unsubscribe</div>}
+                            </button>
+                        }
+                    </div>
+                    <div class="descriptionContainer" style="margin-top: 10px;">
+                        <div class="channelDescription">{{currentChannel.channelDescription}}</div>
+                    </div>           
+                </div>
+            </div>
+            <div class="alter-ChannelInfo">
+                @if (isOwner()) {
+                    <div class="alter-ChannelInfo-Object" (click)="editChannel()">Edit Channel</div>
+                    <div class="alter-ChannelInfo-Object" (click)="editStreamInfo()">Edit Stream Info</div>
+                }
+                @if (isOwner() && currentChannel.channelStatus === 'Disapproved') {
+                    <div class="alter-ChannelInfo-Object" routerLink="/Change/Channel/{{currentChannel.channelName}}">Resubmit</div>
+                }
+                <button class="fund-Button" style="margin-right: 15px;" [disabled]="channelResource.value()?.channelStatus !== 'Approved'" (click)="openFundChannel()">Fund Channel</button>
+                @if (channelResource.value()?.channelStatus === 'Approved' && isLoggedIn()) {
+                    <div class="channelbalance">
+                        <div class="header">Channel balance</div>
+                        <div style="font-size: 15px; display: flex;">{{channelBalance() | numberFormat}} Mana 
+                        <div style="padding-left: 2px;"> (${{(channelBalance() * (MANA_PRICE() ?? 0)) | numberFormat}})</div>
+
+                        </div>
+                    </div>
+                }
+            </div>
+
+        </div>
+        <div class="streamerLinksContainer">
+            @for (streamerLink of currentChannel.streamerInfo; track $index) {
+                <div class="streamerLinks">
+                    @if (streamerLink.platform === 'Youtube' && streamerLink.youtubeChannelId) {
+                        <div>{{streamerLink.platform}}: <a (click)="redirectToStream(streamerLink.platform, streamerLink.youtubeChannelId)">{{streamerLink.username}}</a></div>
+                    }
+                    @else {<div>{{streamerLink.platform}}: <a (click)="redirectToStream(streamerLink.platform, streamerLink.username)">{{streamerLink.username}}</a></div>}
+                </div>
+            }
+        </div>
+        <div class="videos">
+            <div class="header">Recently Purchased Content</div>
+            <div class="videoContainer">
+                @for (item of purchases(); let i = $index; track item) {
+                    <div class="card">
+                        <div class="thumbnail">
+                            <img routerLink="/Buy/{{item.contentId}}" src="{{item.contentData.thumbnail}}" alt="">
+                        </div>
+                        <div routerLink="/Buy/{{item.contentId}}" class="card-Details">
+                            <div class="layer-1">
+                                <div class="group-1">
+                                    <div class="logo"><img src="{{item.contentData.youtubeProfilePicture}}" alt=""></div>
+                                    <div class="channel">{{item.contentData.youtubeUsername}}</div>
+                                </div>
+                                <div class="group-2" (click)="$event.stopPropagation()">
+                                    <div ngbDropdown container="body">
+                                        <i class="fa-solid fa-ellipsis-vertical no-caret" id="dropdownBasic1" ngbDropdownToggle></i>   
+                                            <!-- The dropdown menu -->
+                                        <div ngbDropdownMenu aria-labelledby="actionDropdown">
+                                            @if (item.contentData.contentEnum === 'InProgress' && item.status === 'Purchased' && isOwner()) {
+                                                <button ngbDropdownItem class="dropdownItem" (click)="watchVideo(item.contentData.youtubeMainVideoID!)"><i class="fa-brands fa-youtube"></i>Watch Video</button>
+                                                <button ngbDropdownItem class="dropdownItem" (click)="reportVideo(item.contentData.contentId)"><i class="fa-solid fa-triangle-exclamation"></i>Report</button>
+                                            }
+                                            <button ngbDropdownItem class="dropdownItem" (click)="watchTrailer(item.contentData.youtubeTrailerVideoID)"><i class="fa-solid fa-play"></i>Watch Trailer</button>
+                                            @if (item.contentData.contentEnum === 'Active' && item.status === 'Purchased' && isOwner()) {
+                                                <button ngbDropdownItem class="dropdownItem" (click)="openCancelModal(item, i)"><i class="fa-solid fa-delete-left"></i>Refund</button>
+                                            }
+                                            @if (isOwner() && item.contentData.contentEnum === 'Inactive' || item.status === 'RefundedPurchase' ) {
+                                                <button ngbDropdownItem class="dropdownItem delete" (click)="deleteVideo(item.contentData)" ><i class="fa-solid fa-trash"></i>Remove</button>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="layer-2">
+                                <div class="contentType">{{item.contentData.contentType}}</div>
+                                <div class="dot"></div>
+                                <div class="title">{{item.contentData.contentName}}</div>
+                            </div>
+                            <div class="layer-3">
+                                <div class="releaseDate">{{item.contentData.releaseDate | formateDate}}</div>
+                            </div>
+                            <div class="layer-5">
+                                <div class="text">Hype: </div>
+                                <div class="hype" [ngClass]="getHypeClass(item.contentData.hype)">
+                                    {{ item.contentData.hype | numberFormat }}
+                                </div>                
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>  
+        } @else if (channelResource.error()) {
+        <p>Failed to load channel.</p>
+    }
+    
+</body>

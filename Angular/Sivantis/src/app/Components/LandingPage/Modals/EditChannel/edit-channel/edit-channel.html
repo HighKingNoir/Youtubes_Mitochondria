@@ -1,0 +1,97 @@
+<div class="modal-header">
+    <div class="title">Edit {{channel.channelName}}</div>
+    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss('Cross click')"></button>
+</div>
+<div class="modal-body">
+    <form action="" [formGroup]="editChannelForm">
+        <div class="channelBanner">
+            <div class="description">
+                <div class="header">Channel Banner</div>
+                <div class="toolTip">
+                    <i class="fa-regular fa-circle-question" ngbTooltip="Select the Banner for your channel.
+                        Max 6MB." placement="right"></i>
+                </div>
+            </div>
+            <div class="channelBanner-Selection">
+                <label class="custom-file-input" for="channelBanner">{{bannerSelectionString()}}</label>
+                <input type="file" id="channelBanner" name="channelBanner" accept=".jpg, .jpeg, .png" class="hidden-input" (change)="onBannerChange($event)">
+                @if (editChannelForm.get('channelBanner')?.value) {
+                    <img class="entered-Channel-Banner" src="{{editChannelForm.get('channelBanner')?.value}}" alt="">
+                }
+            </div>
+        </div>
+
+        <div class="channelLogo">
+            <div class="description">
+                <div class="header">Channel Logo</div>
+                <div class="toolTip">
+                    <i class="fa-regular fa-circle-question" ngbTooltip="Select the logo for your channel.
+                        Max 4MB." placement="right"></i>
+                </div>
+            </div>
+            <div class="channelLogo-Selection">
+                <label class="custom-file-input" for="channelLogo">Change Logo</label>
+                <input type="file" id="channelLogo" name="channelLogo" accept=".jpg, .jpeg, .png" class="hidden-input" (change)="onLogoChange($event)">
+                <img  class="entered-Channel-Logo" src="{{editChannelForm.get('channelLogo')?.value}}" alt="">
+            </div>
+        </div>
+
+                <div class="channelLogo">
+            <div class="description">
+                <div class="header">Channel Name</div>
+                <div class="toolTip">
+                    <i class="fa-regular fa-circle-question" ngbTooltip="You can change your channel name every 30 days." placement="right"></i>
+                </div>
+            </div>
+            <div class="channelLogo-Selection">
+                <label class="custom-file-input" (click)="changeChannelName()">Change Name</label>
+            </div>
+        </div>
+
+
+
+        <div class="channelLinks">
+            <div class="description">
+                <div class="header">Links</div>
+                <div class="toolTip">
+                    <i class="fa-regular fa-circle-question" ngbTooltip="To get your Channel ID on Youtube. Head to Youtube, then click Settings --> Advanced settings." placement="right"></i>
+                </div>
+            </div>
+            @for (streamerLink of formControls.value; track $index; let i = $index) {
+                <div class="channelLinks-Selection">
+                    <div>{{streamerLink.username}}</div>
+                    @if (streamerLink.platform === 'Youtube') {
+                        <div class="youtube">
+                            <div>youtube.com/channel/</div>
+                            <input (blur)="updateYoutubeChannelId(i, $event)" placeholder="Enter Youtube Channel ID" [value]="streamerLink.youtubeChannelId" type="text" name="youtubeChannelId">
+                        </div>
+                    } @else {
+                        <div>{{streamLink(streamerLink.platform, streamerLink.username)}}</div>
+                    }
+                </div>
+            }
+        </div>
+
+        <div class="channelDescription">
+            <div class="description" style="display: flex; align-items: center; justify-content: space-between;">
+                <div style="display: flex; align-items: center;">
+                    <div class="header">Description</div>
+                    <div class="toolTip">
+                            <i class="fa-regular fa-circle-question" ngbTooltip="Create an captivating description for the channel." placement="right"></i>
+                    </div>
+                </div>
+                <div class="limit">
+                    <div class="counter">{{ currentDescriptionLength() }} / 1000</div>
+                </div>
+            </div>
+            <div class="channelDescription-Selection">
+                <textarea name="channelDescription" id="channelDescription" (input)="updateDescriptionCounter()" placeholder="Enter a description for your Channel" rows="10" maxlength="1000" (keydown)="onDescriptionTextareaKeydown($event)" formControlName="channelDescription" (input)="resizeDescriptionTextarea()" ></textarea>
+            </div>
+        </div>
+    </form>
+</div>
+<div class="modal-footer">
+    <div class="submit">
+        <button type="button" class="btn btn-light" ngbAutofocus [disabled]="!hasChanges()" (click)="editChannel()">Submit</button>
+    </div>
+</div>

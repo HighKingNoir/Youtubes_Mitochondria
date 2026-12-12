@@ -1,0 +1,45 @@
+<body>
+    <div class="sub-Header">
+        <button class="mainButton active" routerLink="/Tournament">Tournament</button>
+        <button class="mainButton" routerLink="/UpcomingReleases">Upcoming Releases</button>
+        <button class="mainButton" routerLink="/MostHyped">Most
+            Hyped</button>
+        <button class="mainButton"  routerLink="/ShortFilms">Short
+            films</button>
+        <button class="mainButton" routerLink="/Movies">Movies</button>
+        <button class="mainButton" routerLink="/Sports">Sports</button>
+        <button class="mainButton" routerLink="/Concerts">Concerts</button>
+        <button class="mainButton"
+            routerLink="/Inventions">Inventions</button>
+        <button class="mainButton"
+            routerLink="/Innovations">Innovations</button>
+    </div>
+
+    <div class="channels">
+        @for (entry of entries(); track entry.tournamentEntryId) {
+        <div class="channel-card" >
+            <div class="logo" (click)="toggleLike(entry)">
+                <img [src]="entry.youtubeLogo" [alt]="entry.name" />
+            </div>
+            <div class="card-Details" (click)="toggleLike(entry)">
+                <div class="layer-1">
+                    <div class="channel">{{entry.name}}</div>
+                </div>
+                <div class="layer-2">
+                    @if (likedMap().get(entry.tournamentEntryId) ?? false) {
+                        <div class="unlike">Unlike</div>
+                    } @else {
+                        <div class="like">Like</div>
+                    }
+                </div>
+            </div>
+        </div>
+        }
+        @if (done() && entries().length == 0) {
+            <div class="status-msg">No entries.</div>
+        }
+    </div>
+
+
+    <div #scrollSentinel class="scroll-sentinel" aria-hidden="true"></div>
+</body>

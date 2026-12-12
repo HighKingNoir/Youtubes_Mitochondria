@@ -1,0 +1,78 @@
+<body>
+    <div class="sub-Header">
+        <!-- <button class="mainButton" routerLink="/Tournament">Tournament</button> -->
+        <button class="mainButton" [class.active]="feedTypeSignal() === 'UpcomingReleases'"
+            routerLink="/UpcomingReleases">Upcoming Releases</button>
+        <button class="mainButton" [class.active]="feedTypeSignal() === 'MostHyped'" routerLink="/MostHyped">Most
+            Hyped</button>
+        <button class="mainButton" [class.active]="feedTypeSignal() === 'ShortFilms'" routerLink="/ShortFilms">Short
+            films</button>
+        <button class="mainButton" [class.active]="feedTypeSignal() === 'Movies'" routerLink="/Movies">Movies</button>
+        <button class="mainButton" [class.active]="feedTypeSignal() === 'Sports'" routerLink="/Sports">Sports</button>
+        <!-- <button class="mainButton" [class.active]="feedTypeSignal() === 'Concerts'" routerLink="/Concerts">Concerts</button> -->
+        <button class="mainButton" [class.active]="feedTypeSignal() === 'Inventions'"
+            routerLink="/Inventions">Inventions</button>
+        <button class="mainButton" [class.active]="feedTypeSignal() === 'Innovations'"
+            routerLink="/Innovations">Innovations</button>
+    </div>
+    <div class="videos">
+        @for (video of feedItems(); track video.contentId){
+            <div class="card">
+                <div class="thumbnail">
+                    <img routerLink="/{{navigateToContent(video.contentType)}}/{{video.contentId}}" src="{{video.thumbnail}}" alt="">
+                </div>
+                <div routerLink="/{{navigateToContent(video.contentType)}}/{{video.contentId}}" class="card-Details">
+                    <div class="layer-1">
+                        <div class="group-1">
+                            <div class="logo"><img src="{{video.youtubeProfilePicture}}" alt=""></div>
+                            <div class="channel-wrapper">
+                                <div class="channel">{{video.youtubeUsername}}</div>
+                            </div>
+                        </div>
+                        <div class="group-2" (click)="$event.stopPropagation()">
+                            <div ngbDropdown container="body">
+                                <i class="fa-solid fa-ellipsis-vertical no-caret" id="dropdownBasic1" ngbDropdownToggle></i>   
+                                    <!-- The dropdown menu -->
+                                <div ngbDropdownMenu aria-labelledby="actionDropdown">
+                                    <button ngbDropdownItem class="dropdownItem" (click)="watchTrailer(video.youtubeTrailerVideoID)"><i class="fa-solid fa-play"></i>Watch
+                                        Trailer</button>
+
+                                    <button ngbDropdownItem class="dropdownItem" (click)="togglePayLater(video.contentId)"><i
+                                            class="fa-solid fa-cart-shopping"></i>{{payLaterText(video.contentId)}}Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="layer-2">
+                        <div class="contentType">{{video.contentType}}</div>
+                        <div class="dot"></div>
+                        <div class="title">{{video.contentName}}</div>
+                    </div>
+                    <div class="layer-3">
+                        <div class="releaseDate">{{video.releaseDate | formateDate}}</div>
+                    </div>
+                    <div class="layer-4">
+                        @if (isSingleBuyer(video.contentType)) {
+                            <div class="text">Cost: </div>
+                            <div class="cost">${{video.startingCost | numberFormat}}</div>
+                        } @else {
+                            @if (userChannel()?.[0]; as firstChannel) {
+                                <div class="text">Cost: </div>
+                                <div class="cost">${{ getCost(video.contentType) | numberFormat }}</div>
+                            } @else {
+                                <div class="text">Channel Needed</div>
+                            }
+                        }
+                    </div>
+                    <div class="layer-5">
+                        <div class="text">Hype: </div>
+                        <div class="hype" [ngClass]="getHypeClass(video.hype)">
+                            {{ video.hype | numberFormat }}
+                        </div>                
+                    </div>
+                </div>
+            </div>
+        }
+        <div #scrollSentinel></div>
+    </div>
+</body>

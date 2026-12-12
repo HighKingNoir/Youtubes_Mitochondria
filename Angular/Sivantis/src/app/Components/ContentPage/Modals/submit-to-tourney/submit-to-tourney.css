@@ -1,0 +1,112 @@
+*{
+    background-color: #3f3f3f;
+    color: white;
+}
+
+
+.description i{
+    margin-left: 5px;
+}
+
+.model-steps p:nth-child(1){
+border-bottom: 2px solid gold;
+}
+
+.modal-body .description{
+    display: flex;
+    padding-bottom: 5px;
+}
+
+.modal-body .limit{
+    padding-left: 5px;
+}
+
+
+.modal-body .icon{
+    cursor: pointer;
+    padding-left: 5px;
+
+}
+
+.modal-body input{
+    border: 1px solid #7d7d7d;
+    padding-left: 5px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    color: #d5d5d5;
+    width: 50%;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0; 
+}
+
+
+.modal-body .type-Selection{
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+.type-Selection select{
+    border-radius: 5px;
+}
+
+.error-message {
+    color: lightcoral;
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  select.ng-touched.ng-invalid {
+    border: 1px solid lightcoral;
+    margin-bottom: 5px;
+}
+
+textarea.ng-dirty.ng-touched.ng-invalid {
+    border: 1px solid lightcoral;
+    margin-bottom: 5px;
+    padding-bottom: 0px;
+}
+
+input.ng-touched.ng-invalid {
+    border: 1px solid lightcoral;
+    margin-bottom: 5px;
+}
+
+
+.modal-footer {
+    display: block; /* prevents flex shrinking if needed */
+}
+
+.modal-footer .submit {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    width: 100%;
+}
+
+.submit .loading {
+    grid-column: 2;
+    justify-self: center;
+    margin: 0;
+}
+
+.submit button {
+    grid-column: 3;
+    justify-self: end;
+    margin-right: 10px;
+}
+
+.videotitle-Selection textarea{
+    width: 100%;
+    resize: none;
+    overflow: hidden;
+    border-radius: 5px;
+    color: #d5d5d5;
+    padding-left: 5px;
+    margin-bottom: 15px;
+}

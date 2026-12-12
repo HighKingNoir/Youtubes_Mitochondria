@@ -1,0 +1,19 @@
+<body>
+    <div class="sub-Header">
+        <div class="sub-Header-Title">Reports</div>
+    </div>
+    <div class="videos">
+        @for (video of Content(); track $index) {
+            <div class="card" >
+                @if (video.reportRate != null) {
+                    <div>
+                        <img (click)="resolveReport(video)" src="{{video.thumbnail}}" class="card-img-top contentThumbnail" alt="...">
+                        <div (click)="resolveReport(video)" class="card-body" >
+                            <h6 class="reportRate" [style.color]="getColor(video.reportRate)">{{video.reportRate.toFixed(2)}}%</h6>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</body>

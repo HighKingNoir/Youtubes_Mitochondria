@@ -1,0 +1,88 @@
+<div class="modal-header">
+    <h4 class="modal-title">Reactivate</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss('Cross click')"></button>
+</div>
+<div class="modal-body" >
+    <form action="" method="post" [formGroup]="StageOneForm">
+        <div class="releaseDate">
+            <div class="description">
+                <div class="header">Select A Release Date</div>
+                <div class="releaseDate-tooltip">
+                    <i class="fa-regular fa-circle-question" ngbTooltip="Select a release date for this video." placement="right"></i> 
+                </div>
+            </div>
+            <div class="releaseDate-Selection">
+                <div class="input-group">
+                    <input formControlName="ReleaseDate"
+                        type="text"
+                        class="form-control"
+                        placeholder="yyyy-mm-dd"
+                        name="dp"
+                        ngbDatepicker
+                        #d="ngbDatepicker"
+                        [positionTarget]="buttonEl"
+                        [markDisabled]="markDisabled"
+                        autocomplete="off"
+                    />
+                    <button #buttonEl 
+                    class="btn btn-outline-secondary bi bi-calendar3 releaseDateButton" 
+                    (click)="d.toggle()" 
+                    type="button"
+                    [class.invalid]="StageOneForm.get('ReleaseDate')?.invalid && StageOneForm.get('ReleaseDate')?.touched"
+                    >
+                        <i class="fa-solid fa-calendar"></i>
+                    </button>
+                </div>
+                @if (StageOneForm.get('ReleaseDate')?.invalid && StageOneForm.get('ReleaseDate')?.touched) {
+                    <div class="error-message">
+                        Select a Release Date that's at least three days from now to proceed.
+                    </div>         
+                }
+            </div>
+        </div>
+        @if (isAuction(this.video.contentType)) {
+                <div>
+                    <div class="bidder">
+                        <div class="description">
+                            <div class="header">Number of Bidders</div>
+                                <div class="bidder-tooltip">
+                                    <i class="fa-regular fa-circle-question" placement="right" ngbTooltip="Select the maximum amount of winners this auction can have."></i>
+                            </div>
+                            <div class="limit">(Max: {{maxBuyers}})</div>
+                        </div>
+                        <div class="bidder-Selection">
+                            <input type="number" name="bidder" id="bidder" min="1" max="{{maxBuyers}}" [placeholder]="'Enter a number'" formControlName="NumBidders" required>
+                            @if (StageOneForm.get('NumBidders')?.invalid && StageOneForm.get('NumBidders')?.touched) {
+                                <div class="error-message" >
+                                    Number of bidders must be between 1 and {{maxBuyers}}.
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="startingCost">
+                        <div class="description">
+                            <div class="header">Minimum Cost</div>
+                            <div class="startingCost-tooltip">
+                                <i class="fa-regular fa-circle-question" ngbTooltip="Select the minimum cost to enter this auction." placement="right"></i> 
+                            </div>
+                            <div class="limit">(Min: $5)</div>
+                        </div>
+                        <div class="startingCost-Selection">
+                            <input type="number" name="startingCost" id="startingCost" [placeholder]="'Enter a number'" min="5" formControlName="StartingCost" required>
+                            @if (StageOneForm.get('StartingCost')?.invalid && StageOneForm.get('StartingCost')?.touched) {
+                                <div class="error-message" >
+                                    Starting cost must be greater than $5.
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    
+                </div>
+            }
+    </form>
+</div>
+<div class="modal-footer">
+    <div class="submit">
+        <button type="button" class="btn btn-light" [disabled]="this.isAuction(this.video.contentType) && this.StageOneForm.invalid || this.StageOneForm.get('ReleaseDate')?.invalid" ngbAutofocus (click)="submitRereleaseInfo()">Submit</button>
+    </div>
+</div>

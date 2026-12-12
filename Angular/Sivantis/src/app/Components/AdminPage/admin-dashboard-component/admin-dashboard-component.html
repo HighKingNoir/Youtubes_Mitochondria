@@ -1,0 +1,353 @@
+<body>
+    <div class="content">
+        <div class="content-Header">
+            <h2>Admin Dashboard</h2>
+            <div class="dashboard-Update">(updates in: {{countdown()}} sec)</div>
+        </div>
+        <div class="totals">
+            <div class="total">
+                <div class="total-Group">
+                    <div class="header active">Mana</div>
+                    <div class="number active">{{adminDashboardChangesRecord.manaThisMonth | numberFormat}} <img class="decentralandLogo" src="{{decentralandLogo}}" alt=""></div>
+                    <div class="dollarAmount active">(${{adminDashboardChangesRecord.manaThisMonth * (MANA_PRICE() ?? 0) | numberFormat}})</div>
+                </div>
+                <div class="change-Container">
+                    @if (adminDashboardChangesRecord.manaPercentageChange > 0) {
+                        <div class="changes">
+                            <div class="change-Indicators">
+                                <div class="change-Value value-Positive">
+                                    {{adminDashboardChangesRecord.manaPercentageChange.toFixed(1)}}%
+                                </div>
+                                <div class="change-Icon icon-Positive">
+                                    <i class="fa-solid fa-angle-up"></i> 
+                                </div>
+                            </div>
+                            <div class="change-Text">
+                               up since last month
+                            </div>
+                        </div>          
+                    }
+                    @else if (adminDashboardChangesRecord.manaPercentageChange < 0) {
+                        <div class="changes">
+                            <div class="change-Indicators">
+                                <div class="change-Value value-Negative">
+                                    {{adminDashboardChangesRecord.manaPercentageChange.toFixed(1)}}%
+                                </div>
+                                <div class="change-Icon icon-Negative">
+                                    <i class="fa-solid fa-angle-down"></i>
+                                </div>
+                            </div>  
+                            <div class="change-Text">
+                                down since last month
+                            </div>
+                        </div>
+                    }
+                    @else {
+                        <div class="changes">
+                            <div class="change-Indicators">
+                                <div class="change-Value value-Neutral">
+                                    {{adminDashboardChangesRecord.manaPercentageChange.toFixed(1)}}%
+                                </div>
+                                <div class="change-Icon icon-Neutral">
+                                    <i class="fa-solid fa-minus"></i>
+                                </div>
+                            </div>
+                            <div class="change-Text">
+                                since last month
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="total">
+                <div class="total-Group">
+                    <div class="header active">Users</div>
+                    <div class="number active">{{adminDashboardChangesRecord.usersThisMonth}}</div>
+                    <div class="dollarAmount active">(Total: {{formateTotals(adminDashboardChangesRecord.totalUsers)}})</div>
+                </div>
+                <div class="change-Container">
+                    @if (adminDashboardChangesRecord.userPercentageChange > 0) {
+                        <div class="changes">
+                            <div class="change-Indicators">
+                                <div class="change-Value value-Positive">
+                                    {{adminDashboardChangesRecord.userPercentageChange.toFixed(1)}}%
+                                </div>
+                                <div class="change-Icon icon-Positive">
+                                    <i class="fa-solid fa-angle-up"></i> 
+                                </div>
+                            </div>
+                            <div class="change-Text">
+                               up since last month
+                            </div>
+                        </div>          
+                    }
+                    @else if (adminDashboardChangesRecord.userPercentageChange < 0) {
+                        <div class="changes">
+                            <div class="change-Indicators">
+                                <div class="change-Value value-Negative">
+                                    {{adminDashboardChangesRecord.userPercentageChange.toFixed(1)}}%
+                                </div>
+                                <div class="change-Icon icon-Negative">
+                                    <i class="fa-solid fa-angle-down"></i>
+                                </div>
+                            </div>  
+                            <div class="change-Text">
+                                down since last month
+                            </div>
+                        </div>
+                    }
+                    @else {
+                        <div class="changes">
+                            <div class="change-Indicators">
+                                <div class="change-Value value-Neutral">
+                                    {{adminDashboardChangesRecord.userPercentageChange.toFixed(1)}}%
+                                </div>
+                                <div class="change-Icon icon-Neutral">
+                                    <i class="fa-solid fa-minus"></i>
+                                </div>
+                            </div>
+                            <div class="change-Text">
+                                since last month
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="total">
+                <div class="total-Group">
+                    <div class="header active">Channels</div>
+                    <div class="number active">{{adminDashboardChangesRecord.channelsThisMonth}}</div>
+                    <div class="dollarAmount active">(Total: {{formateTotals(adminDashboardChangesRecord.totalActiveChannels)}})</div>
+                </div>
+                <div class="change-Container">
+                    @if (adminDashboardChangesRecord.channelPercentageChange > 0) {
+                        <div class="changes">
+                            <div class="change-Indicators">
+                                <div class="change-Value value-Positive">
+                                    {{adminDashboardChangesRecord.channelPercentageChange.toFixed(1)}}%
+                                </div>
+                                <div class="change-Icon icon-Positive">
+                                    <i class="fa-solid fa-angle-up"></i> 
+                                </div>
+                            </div>
+                            <div class="change-Text">
+                               up since last month
+                            </div>
+                        </div>          
+                    }
+                    @else if (adminDashboardChangesRecord.channelPercentageChange < 0) {
+                            <div class="changes">
+                                <div class="change-Indicators">
+                                    <div class="change-Value value-Negative">
+                                        {{adminDashboardChangesRecord.channelPercentageChange.toFixed(1)}}%
+                                    </div>
+                                    <div class="change-Icon icon-Negative">
+                                        <i class="fa-solid fa-angle-down"></i>
+                                    </div>
+                                </div>  
+                                <div class="change-Text">
+                                   down since last month
+                                </div>
+                            </div>
+                    }
+                    @else {
+                        <div class="changes">
+                            <div class="change-Indicators">
+                                <div class="change-Value value-Neutral">
+                                    {{adminDashboardChangesRecord.channelPercentageChange.toFixed(1)}}%
+                                </div>
+                                <div class="change-Icon icon-Neutral">
+                                    <i class="fa-solid fa-minus"></i>
+                                </div>
+                            </div>
+                            <div class="change-Text">
+                                since last month
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="total">
+                <div class="total-Group">
+                    <div class="header active">Videos</div>
+                    <div class="number active">{{adminDashboardChangesRecord.videosThisMonth}}</div>
+                    <div class="dollarAmount active">(Total: {{formateTotals(adminDashboardChangesRecord.totalActiveVideos)}})</div>
+                </div>
+                <div class="change-Container">
+                    @if (adminDashboardChangesRecord.videoPercentageChange > 0) {
+                        <div class="changes">
+                            <div class="change-Indicators">
+                                <div class="change-Value value-Positive">
+                                    {{adminDashboardChangesRecord.videoPercentageChange.toFixed(1)}}%
+                                </div>
+                                <div class="change-Icon icon-Positive">
+                                    <i class="fa-solid fa-angle-up"></i> 
+                                </div>
+                            </div>
+                            <div class="change-Text">
+                               up since last month
+                            </div>
+                        </div>          
+                    }
+                    @else if (adminDashboardChangesRecord.videoPercentageChange < 0) {
+                            <div class="changes">
+                                <div class="change-Indicators">
+                                    <div class="change-Value value-Negative">
+                                        {{adminDashboardChangesRecord.videoPercentageChange.toFixed(1)}}%
+                                    </div>
+                                    <div class="change-Icon icon-Negative">
+                                        <i class="fa-solid fa-angle-down"></i>
+                                    </div>
+                                </div>  
+                                <div class="change-Text">
+                                   down since last month
+                                </div>
+                            </div>
+                    }
+                    @else {
+                        <div class="changes">
+                            <div class="change-Indicators">
+                                <div class="change-Value value-Neutral">
+                                    {{adminDashboardChangesRecord.videoPercentageChange.toFixed(1)}}%
+                                </div>
+                                <div class="change-Icon icon-Neutral">
+                                    <i class="fa-solid fa-minus"></i>
+                                </div>
+                            </div>
+                            <div class="change-Text">
+                                since last month
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+
+        <div class="totals">
+            <div class="companyWallets">
+                <div class="header active">Company Wallet</div>
+                <div class="number active">{{CompanyWalletbalance() | numberFormat}} <img class="decentralandLogo" src="{{decentralandLogo}}" alt=""></div>
+                <div class="dollarAmount active">(${{CompanyWalletbalance() * (MANA_PRICE() ?? 0) | numberFormat}})</div>
+            </div>
+            <div class="companyWallets" >
+                @for (wallet of firstStageWallets; track $index; let i = $index) {
+                    <div class="walletDetails">
+                        <div class="header" [class.active]="i === currentIndex">{{ wallet.header }}</div>
+                        <div class="number" [class.active]="i === currentIndex">{{ wallet.balance | number }} <img class="decentralandLogo" [src]="polygonLogo" alt=""></div>
+                    </div>
+                }
+            </div>
+            <div class="companyWallets" >
+                @for (wallet of secondStageWallets; track $index; let i = $index) {
+                    <div class="walletDetails" >
+                        <div class="header" [class.active]="i === currentIndex">{{ wallet.header }}</div>
+                        <div class="number" [class.active]="i === currentIndex">{{ wallet.balance | number }} <img class="decentralandLogo" [src]="polygonLogo" alt=""></div>
+                    </div>
+                }
+            </div>
+            <div class="companyWallets" >
+                @for (wallet of thirdStageWallets; track $index; let i = $index) {
+                    <div class="walletDetails" >
+                        <div class="header" [class.active]="i === currentIndex">{{ wallet.header }}</div>
+                        <div class="number" [class.active]="i === currentIndex">{{ wallet.balance | number }} <img class="decentralandLogo" [src]="polygonLogo" alt=""></div>
+                    </div>
+                }
+            </div>
+        </div>
+
+
+
+        <div class="graph">
+            <div class="header">
+                <div class="title">Earnings</div>
+                <div class="durations">
+                    <div class="duration" [class.active]="activeDuration === 'year'" (click)="yearChart()">Year</div>
+                    <div class="duration" [class.active]="activeDuration === 'month'" (click)="monthChart()">Month</div>
+                    <div class="duration" [class.active]="activeDuration === 'week'" (click)="weekChart()">Week</div>
+                </div>
+            </div>
+            <div class="canvas-Container" >
+                <canvas id="canvas"></canvas>
+            </div>
+        </div>
+        <div class="totals">
+            <div class="total">
+                <div class="total-Group">
+                    <div class="header active">Transactions</div>
+                    <div class="number active">{{adminDashboardChangesRecord.transactionCountThisMonth}}</div>
+                    <div class="dollarAmount active">(Total Successful: {{adminDashboardChangesRecord.totalTransactions}})</div>
+                </div>
+                <div class="change-Container">
+                    @if (adminDashboardChangesRecord.transactionCountPercentageChange > 0) {
+                        <div class="changes">
+                            <div class="change-Indicators">
+                                <div class="change-Value value-Positive">
+                                    {{adminDashboardChangesRecord.transactionCountPercentageChange.toFixed(1)}}%
+                                </div>
+                                <div class="change-Icon icon-Positive">
+                                    <i class="fa-solid fa-angle-up"></i> 
+                                </div>
+                            </div>
+                            <div class="change-Text">
+                               up since last month
+                            </div>
+                        </div>          
+                    }
+                    @else if (adminDashboardChangesRecord.transactionCountPercentageChange < 0) {
+                        <div class="changes">
+                            <div class="change-Indicators">
+                                <div class="change-Value value-Negative">
+                                    {{adminDashboardChangesRecord.transactionCountPercentageChange.toFixed(1)}}%
+                                </div>
+                                <div class="change-Icon icon-Negative">
+                                    <i class="fa-solid fa-angle-down"></i>
+                                </div>
+                            </div>  
+                            <div class="change-Text">
+                                down since last month
+                            </div>
+                        </div>
+                    }
+                    @else {
+                        <div class="changes">
+                            <div class="change-Indicators">
+                                <div class="change-Value value-Neutral">
+                                    {{adminDashboardChangesRecord.transactionCountPercentageChange.toFixed(1)}}%
+                                </div>
+                                <div class="change-Icon icon-Neutral">
+                                    <i class="fa-solid fa-minus"></i>
+                                </div>
+                            </div>
+                            <div class="change-Text">
+                                since last month
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="total" > 
+                <div class="total-Group route" routerLink="/AuthorizedUser/Channels/Request" style="align-items: center; width: 100%; cursor: pointer;">
+                    <div class="header active">Channel Request</div>
+                    <div class="number active">{{adminDashboardToDoRecord.channelRequestCount}}</div>
+                </div>
+            </div>
+            <div class="total">
+                <div class="total-Group route" [routerLink]="['/AuthorizedUser/Logs']" 
+                    [state]="{ isAllLogs: false }"
+                    style="align-items: center; width: 100%; cursor: pointer;">
+                    <div class="header active">Failed Logs</div>
+                    <div class="number active">{{adminDashboardToDoRecord.failedLogCount}}</div>
+                </div>
+            </div>
+            <div class="total">
+                <div class="total-Group route" routerLink="/AuthorizedUser/Reports" style="align-items: center; width: 100%; cursor: pointer;">
+                    <div class="header active">Reports</div>
+                    <div class="number active">{{adminDashboardToDoRecord.reportedContentCount}}</div>
+                </div>
+            </div>
+        </div>
+        <div style="padding-top: 25px;"></div>  
+    </div>
+    
+</body>
